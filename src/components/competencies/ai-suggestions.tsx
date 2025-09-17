@@ -5,13 +5,15 @@ import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Wand2, Loader2, CheckCircle } from 'lucide-react';
-import { suggestCompetenciesBasedOnRole } from '@/ai/flows/suggest-competencies-based-on-role';
+import { suggestCompetenciesBasedOnRole, type SuggestCompetenciesBasedOnRoleOutput } from '@/ai/flows/suggest-competencies-based-on-role';
 import { useToast } from '@/hooks/use-toast';
-import { Badge } from '@/components/ui/badge';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+
+type Suggestion = SuggestCompetenciesBasedOnRoleOutput['suggestedCompetencies'][0];
 
 export default function AiSuggestions() {
     const [jobDescription, setJobDescription] = useState('');
-    const [suggestions, setSuggestions] = useState<string[]>([]);
+    const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
     const [isLoading, setIsLoading] = useState(false);
     const { toast } = useToast();
 
@@ -46,37 +48,54 @@ export default function AiSuggestions() {
 
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="space-y-2">
-            <Label htmlFor="job-description">Job Role Description</Label>
-            <Textarea 
-                id="job-description"
-                placeholder="e.g., Senior Frontend Engineer responsible for building and maintaining our React-based design system..."
-                value={jobDescription}
-                onChange={(e) => setJobDescription(e.target.value)}
-                rows={5}
-                disabled={isLoading}
-            />
-        </div>
-        <Button type="submit" className="w-full" disabled={isLoading}>
-            {isLoading ? (
-                <Loader2 className="animate-spin" />
-            ) : (
-                <Wand2 />
-            )}
-            <span>{isLoading ? 'Generating...' : 'Get Suggestions'}</span>
-        </Button>
+    <div className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="space-y-2">
+                <Label htmlFor="job-description">Job Role Description</Label>
+                <Textarea 
+                    id="job-description"
+                    placeholder="e.g., Senior Frontend Engineer responsible for building and maintaining our React-based design system..."
+                    value={jobDescription}
+                    onChange={(e) => setJobDescription(e.target.value)}
+                    rows={5}
+                    disabled={isLoading}
+                />
+            </div>
+            <Button type="submit" className="w-full" disabled={isLoading}>
+                {isLoading ? (
+                    <Loader2 className="animate-spin" />
+                ) : (
+                    <Wand2 />
+                )}
+                <span>{isLoading ? 'Generating...' : 'Get Suggestions'}</span>
+            </Button>
+        </form>
 
         {suggestions.length > 0 && (
             <div className="space-y-3 pt-4">
                 <h4 className="font-semibold flex items-center gap-2"><CheckCircle className="text-primary"/> Suggested Competencies</h4>
-                <div className="flex flex-wrap gap-2">
-                    {suggestions.map((suggestion, index) => (
-                        <Badge key={index} variant="secondary">{suggestion}</Badge>
-                    ))}
+                <div className="rounded-md border">
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Competency</TableHead>
+                                <TableHead>Description</TableHead>
+                                <TableHead>Level</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {suggestions.map((suggestion, index) => (
+                                <TableRow key={index}>
+                                    <TableCell className="font-medium">{suggestion.competency}</TableCell>
+                                    <TableCell>{suggestion.description}</TableCell>
+                                    <TableCell>{suggestion.level}</TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
                 </div>
             </div>
         )}
-    </form>
+    </div>
   );
 }

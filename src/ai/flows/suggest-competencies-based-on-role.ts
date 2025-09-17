@@ -20,11 +20,21 @@ export type SuggestCompetenciesBasedOnRoleInput = z.infer<
   typeof SuggestCompetenciesBasedOnRoleInputSchema
 >;
 
+const CompetencySuggestionSchema = z.object({
+  competency: z.string().describe('The name of the competency.'),
+  description: z.string().describe('A brief description of the competency.'),
+  level: z
+    .string()
+    .describe(
+      'The suggested skill level for the competency (e.g., Basic, Intermediate, Expert).'
+    ),
+});
+
 const SuggestCompetenciesBasedOnRoleOutputSchema = z.object({
   suggestedCompetencies: z
-    .array(z.string())
+    .array(CompetencySuggestionSchema)
     .describe(
-      'A list of suggested competencies relevant to the job role, including the level.'
+      'A list of suggested competencies relevant to the job role, including a description and level for each.'
     ),
 });
 export type SuggestCompetenciesBasedOnRoleOutput = z.infer<
@@ -41,17 +51,13 @@ const prompt = ai.definePrompt({
   name: 'suggestCompetenciesBasedOnRolePrompt',
   input: {schema: SuggestCompetenciesBasedOnRoleInputSchema},
   output: {schema: SuggestCompetenciesBasedOnRoleOutputSchema},
-  prompt: `You are an expert in competency management. Given the following job role description, suggest a list of competencies and skill levels that would be relevant for the role.
+  prompt: `You are an expert in competency management. Given the following job role description, suggest a list of competencies.
 
 Job Role Description: {{{jobRoleDescription}}}
 
-Consider both technical skills and soft skills.  The level should be Basic, Intermediate, or Expert.
+For each competency, provide a name, a brief description, and a suggested skill level. The level should be one of: Basic, Intermediate, or Expert.
 
-Format your response as a list of strings, with each string containing both the competency and the level.  For example:
-
-["Communication - Intermediate", "Project Management - Expert", "Data Analysis - Basic"]
-
-Ensure the competencies align with improving business results.`,
+Consider both technical skills and soft skills. Ensure the competencies align with improving business results.`,
 });
 
 const suggestCompetenciesBasedOnRoleFlow = ai.defineFlow(
