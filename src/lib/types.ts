@@ -1,0 +1,45 @@
+export type Employee = {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  department: string;
+  avatarUrl: string;
+  manager?: string;
+  hireDate: string;
+};
+
+export type Competency = {
+  id: string;
+  name: string;
+  description: string;
+  category: 'Technical' | 'Leadership' | 'Communication' | 'Business Acumen';
+};
+
+export type SkillLevel = 'Novice' | 'Beginner' | 'Intermediate' | 'Advanced' | 'Expert';
+
+export const skillLevelValues: Record<SkillLevel, number> = {
+  Novice: 1,
+  Beginner: 2,
+  Intermediate: 3,
+  Advanced: 4,
+  Expert: 5,
+};
+
+export type Assessment = {
+  id: string;
+  competencyId: string;
+  employeeId: string;
+  level: SkillLevel;
+  date: string;
+  assessor: string;
+  evidence?: string;
+  nextAssessmentDate?: string;
+};
+
+export type EmployeeCompetency = {
+  competency: Competency;
+  currentLevel: SkillLevel;
+  targetLevel: SkillLevel;
+  assessments: Assessment[];
+};

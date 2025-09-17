@@ -1,0 +1,82 @@
+'use client';
+
+import { useState } from 'react';
+import { Textarea } from '@/components/ui/textarea';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Wand2, Loader2, CheckCircle } from 'lucide-react';
+import { suggestCompetenciesBasedOnRole } from '@/ai/flows/suggest-competencies-based-on-role';
+import { useToast } from '@/hooks/use-toast';
+import { Badge } from '@/components/ui/badge';
+
+export default function AiSuggestions() {
+    const [jobDescription, setJobDescription] = useState('');
+    const [suggestions, setSuggestions] = useState<string[]>([]);
+    const [isLoading, setIsLoading] = useState(false);
+    const { toast } = useToast();
+
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (!jobDescription.trim()) {
+            toast({
+                variant: 'destructive',
+                title: 'Error',
+                description: 'Please enter a job role description.',
+            });
+            return;
+        }
+
+        setIsLoading(true);
+        setSuggestions([]);
+
+        try {
+            const result = await suggestCompetenciesBasedOnRole({ jobRoleDescription: jobDescription });
+            setSuggestions(result.suggestedCompetencies);
+        } catch (error) {
+            console.error('AI suggestion failed:', error);
+            toast({
+                variant: 'destructive',
+                title: 'AI Suggestion Failed',
+                description: 'Could not generate suggestions. Please try again.',
+            });
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="space-y-2">
+            <Label htmlFor="job-description">Job Role Description</Label>
+            <Textarea 
+                id="job-description"
+                placeholder="e.g., Senior Frontend Engineer responsible for building and maintaining our React-based design system..."
+                value={jobDescription}
+                onChange={(e) => setJobDescription(e.target.value)}
+                rows={5}
+                disabled={isLoading}
+            />
+        </div>
+        <Button type="submit" className="w-full" disabled={isLoading}>
+            {isLoading ? (
+                <Loader2 className="animate-spin" />
+            ) : (
+                <Wand2 />
+            )}
+            <span>{isLoading ? 'Generating...' : 'Get Suggestions'}</span>
+        </Button>
+
+        {suggestions.length > 0 && (
+            <div className="space-y-3 pt-4">
+                <h4 className="font-semibold flex items-center gap-2"><CheckCircle className="text-primary"/> Suggested Competencies</h4>
+                <div className="flex flex-wrap gap-2">
+                    {suggestions.map((suggestion, index) => (
+                        <Badge key={index} variant="secondary">{suggestion}</Badge>
+                    ))}
+                </div>
+            </div>
+        )}
+    </form>
+  );
+}
