@@ -17,11 +17,11 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { employees as initialEmployees } from '@/lib/placeholder-data';
-import { MoreHorizontal } from 'lucide-react';
+import { MoreHorizontal, Search } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import type { Employee } from '@/lib/types';
 import {
   Dialog,
@@ -52,7 +52,21 @@ export default function EmployeeTable() {
   const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(
     null
   );
+  const [searchQuery, setSearchQuery] = useState('');
   const { toast } = useToast();
+
+  const filteredEmployees = useMemo(() => {
+    const lowercasedQuery = searchQuery.toLowerCase();
+    if (!lowercasedQuery) {
+      return employees;
+    }
+    return employees.filter(employee =>
+      employee.name.toLowerCase().includes(lowercasedQuery) ||
+      employee.email.toLowerCase().includes(lowercasedQuery) ||
+      employee.role.toLowerCase().includes(lowercasedQuery) ||
+      employee.department.toLowerCase().includes(lowercasedQuery)
+    );
+  }, [employees, searchQuery]);
 
   const handleEditClick = (employee: Employee) => {
     setSelectedEmployee({ ...employee });
@@ -97,6 +111,18 @@ export default function EmployeeTable() {
   return (
     <>
       <Card>
+        <CardHeader>
+            <div className="relative">
+                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                <Input
+                    type="search"
+                    placeholder="Search employees..."
+                    className="pl-8 sm:w-[300px]"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                />
+            </div>
+        </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
@@ -110,59 +136,67 @@ export default function EmployeeTable() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {employees.map((employee) => (
-                <TableRow key={employee.id}>
-                  <TableCell className="font-medium">
-                    <div className="flex items-center gap-3">
-                      <Image
-                        src={employee.avatarUrl}
-                        alt={employee.name}
-                        width={40}
-                        height={40}
-                        className="rounded-full"
-                        data-ai-hint="employee avatar"
-                      />
-                      <div className="flex flex-col">
-                        <span className="font-semibold">{employee.name}</span>
-                        <span className="text-sm text-muted-foreground">
-                          {employee.email}
-                        </span>
+              {filteredEmployees.length > 0 ? (
+                filteredEmployees.map((employee) => (
+                  <TableRow key={employee.id}>
+                    <TableCell className="font-medium">
+                      <div className="flex items-center gap-3">
+                        <Image
+                          src={employee.avatarUrl}
+                          alt={employee.name}
+                          width={40}
+                          height={40}
+                          className="rounded-full"
+                          data-ai-hint="employee avatar"
+                        />
+                        <div className="flex flex-col">
+                          <span className="font-semibold">{employee.name}</span>
+                          <span className="text-sm text-muted-foreground">
+                            {employee.email}
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                  </TableCell>
-                  <TableCell>{employee.role}</TableCell>
-                  <TableCell>
-                    <Badge variant="secondary">{employee.department}</Badge>
-                  </TableCell>
-                  <TableCell>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button
-                          aria-haspopup="true"
-                          size="icon"
-                          variant="ghost"
-                        >
-                          <MoreHorizontal className="h-4 w-4" />
-                          <span className="sr-only">Toggle menu</span>
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem asChild>
-                          <Link href={`/employees/${employee.id}`}>
-                            View Details
-                          </Link>
-                        </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => handleEditClick(employee)}>
-                          Edit
-                        </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => handleDeleteClick(employee)} className="text-destructive">
-                          Delete
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                    </TableCell>
+                    <TableCell>{employee.role}</TableCell>
+                    <TableCell>
+                      <Badge variant="secondary">{employee.department}</Badge>
+                    </TableCell>
+                    <TableCell>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            aria-haspopup="true"
+                            size="icon"
+                            variant="ghost"
+                          >
+                            <MoreHorizontal className="h-4 w-4" />
+                            <span className="sr-only">Toggle menu</span>
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuItem asChild>
+                            <Link href={`/employees/${employee.id}`}>
+                              View Details
+                            </Link>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => handleEditClick(employee)}>
+                            Edit
+                          </DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => handleDeleteClick(employee)} className="text-destructive">
+                            Delete
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell colSpan={4} className="h-24 text-center">
+                      No results found.
                   </TableCell>
                 </TableRow>
-              ))}
+              )}
             </TableBody>
           </Table>
         </CardContent>
