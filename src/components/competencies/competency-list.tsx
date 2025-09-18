@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import type { Competency } from '@/lib/types';
 import {
   Table,
@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/table';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { competencies as initialCompetencies } from '@/lib/placeholder-data';
-import { MoreHorizontal, PlusCircle } from 'lucide-react';
+import { MoreHorizontal, PlusCircle, ArrowUpDown } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import {
   DropdownMenu,
@@ -39,23 +39,21 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { useToast } from '@/hooks/use-toast';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
 import { DefineCompetencyForm } from './define-competency-form';
 
+type SortKey = keyof Competency;
+type SortDirection = 'asc' | 'desc';
 
 export default function CompetencyList() {
   const [competencies, setCompetencies] = useState<Competency[]>([]);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
+  const [isViewDialogOpen, setIsViewDialogOpen] = useState(false);
   const [selectedCompetency, setSelectedCompetency] =
     useState<Competency | null>(null);
   const { toast } = useToast();
+  const [sortConfig, setSortConfig] = useState<{ key: SortKey; direction: SortDirection } | null>({ key: 'name', direction: 'asc' });
 
   useEffect(() => {
     const storedCompetencies = localStorage.getItem('competencies');
@@ -66,11 +64,35 @@ export default function CompetencyList() {
     }
   }, []);
 
+  const sortedCompetencies = useMemo(() => {
+    let sortableItems = [...competencies];
+    if (sortConfig !== null) {
+      sortableItems.sort((a, b) => {
+        if (a[sortConfig.key] < b[sortConfig.key]) {
+          return sortConfig.direction === 'asc' ? -1 : 1;
+        }
+        if (a[sortConfig.key] > b[sortConfig.key]) {
+          return sortConfig.direction === 'asc' ? 1 : -1;
+        }
+        return 0;
+      });
+    }
+    return sortableItems;
+  }, [competencies, sortConfig]);
+
+
+  const requestSort = (key: SortKey) => {
+    let direction: SortDirection = 'asc';
+    if (sortConfig && sortConfig.key === key && sortConfig.direction === 'asc') {
+      direction = 'desc';
+    }
+    setSortConfig({ key, direction });
+  };
+
   const updateAndStoreCompetencies = (newCompetencies: Competency[]) => {
     setCompetencies(newCompetencies);
     localStorage.setItem('competencies', JSON.stringify(newCompetencies));
   };
-
 
   const handleEditClick = (competency: Competency) => {
     setSelectedCompetency({ ...competency });
@@ -81,6 +103,11 @@ export default function CompetencyList() {
     setSelectedCompetency(competency);
     setIsDeleteDialogOpen(true);
   };
+  
+  const handleViewClick = (competency: Competency) => {
+    setSelectedCompetency(competency);
+    setIsViewDialogOpen(true);
+  }
 
   const handleSaveChanges = (updatedCompetencyData: Omit<Competency, 'id'>) => {
     if (!selectedCompetency) return;
@@ -126,6 +153,13 @@ export default function CompetencyList() {
     });
   }
 
+  const getSortIndicator = (key: SortKey) => {
+    if (!sortConfig || sortConfig.key !== key) {
+      return <ArrowUpDown className="ml-2 h-4 w-4 opacity-0 group-hover:opacity-50" />;
+    }
+    return sortConfig.direction === 'asc' ? ' ▲' : ' ▼';
+  };
+
   return (
     <>
       <Card>
@@ -137,66 +171,66 @@ export default function CompetencyList() {
           </Button>
         </CardHeader>
         <CardContent>
-          <Accordion type="single" collapsible className="w-full">
-            {competencies.map((c) => (
-              <AccordionItem value={c.id} key={c.id}>
-                <div className="flex items-center">
-                    <AccordionTrigger className="flex-1">
-                        <div className="flex items-center gap-4">
-                            <span className="font-semibold text-lg">{c.name} {c.code && `(${c.code})`}</span>
-                            <Badge variant="outline">{c.category}</Badge>
-                        </div>
-                    </AccordionTrigger>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button aria-haspopup="true" size="icon" variant="ghost">
-                          <MoreHorizontal className="h-4 w-4" />
-                          <span className="sr-only">Toggle menu</span>
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem onClick={() => handleEditClick(c)}>
-                          Edit
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                          onClick={() => handleDeleteClick(c)}
-                          className="text-destructive"
-                        >
-                          Delete
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                </div>
-                <AccordionContent>
-                    <div className="space-y-4 pl-2">
-                        <div>
-                            <h4 className="font-semibold">Definisi</h4>
-                            <p className="text-muted-foreground">{c.definition}</p>
-                        </div>
-                        <div>
-                            <h4 className="font-semibold">Skala Kecakapan</h4>
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead className="w-[100px]">Level</TableHead>
-                                        <TableHead>Indikator</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {c.proficiencyScale.map(indicator => (
-                                        <TableRow key={indicator.level}>
-                                            <TableCell className="font-medium">{indicator.level}</TableCell>
-                                            <TableCell>{indicator.description}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </div>
-                    </div>
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          <div className="rounded-md border">
+            <Table>
+                <TableHeader>
+                    <TableRow>
+                        <TableHead>
+                            <Button variant="ghost" onClick={() => requestSort('name')} className="group px-0">
+                                Competency
+                                {getSortIndicator('name')}
+                            </Button>
+                        </TableHead>
+                        <TableHead>
+                            <Button variant="ghost" onClick={() => requestSort('category')} className="group px-0">
+                                Category
+                                {getSortIndicator('category')}
+                            </Button>
+                        </TableHead>
+                        <TableHead>Definition</TableHead>
+                        <TableHead><span className="sr-only">Actions</span></TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    {sortedCompetencies.map((c) => (
+                        <TableRow key={c.id}>
+                            <TableCell className="font-medium">
+                                <div className="flex flex-col">
+                                    <span className="font-semibold">{c.name}</span>
+                                    {c.code && <span className="text-sm text-muted-foreground">{c.code}</span>}
+                                </div>
+                            </TableCell>
+                            <TableCell><Badge variant="outline">{c.category}</Badge></TableCell>
+                            <TableCell className="max-w-sm truncate">{c.definition}</TableCell>
+                            <TableCell>
+                                <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                    <Button aria-haspopup="true" size="icon" variant="ghost">
+                                    <MoreHorizontal className="h-4 w-4" />
+                                    <span className="sr-only">Toggle menu</span>
+                                    </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end">
+                                    <DropdownMenuItem onClick={() => handleViewClick(c)}>
+                                        View Details
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem onClick={() => handleEditClick(c)}>
+                                        Edit
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem
+                                    onClick={() => handleDeleteClick(c)}
+                                    className="text-destructive"
+                                    >
+                                    Delete
+                                    </DropdownMenuItem>
+                                </DropdownMenuContent>
+                                </DropdownMenu>
+                            </TableCell>
+                        </TableRow>
+                    ))}
+                </TableBody>
+            </Table>
+          </div>
         </CardContent>
       </Card>
 
@@ -214,6 +248,45 @@ export default function CompetencyList() {
           />
         </DialogContent>
       </Dialog>
+      
+      <Dialog open={isViewDialogOpen} onOpenChange={setIsViewDialogOpen}>
+        <DialogContent className="sm:max-w-2xl">
+            {selectedCompetency && (
+                 <>
+                    <DialogHeader>
+                        <DialogTitle>{selectedCompetency.name} {selectedCompetency.code && `(${selectedCompetency.code})`}</DialogTitle>
+                        <DialogDescription><Badge variant="outline">{selectedCompetency.category}</Badge></DialogDescription>
+                    </DialogHeader>
+                    <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-4">
+                        <div>
+                            <h4 className="font-semibold">Definition</h4>
+                            <p className="text-muted-foreground">{selectedCompetency.definition}</p>
+                        </div>
+                        <div>
+                            <h4 className="font-semibold">Proficiency Scale</h4>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[100px]">Level</TableHead>
+                                        <TableHead>Indicator</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {selectedCompetency.proficiencyScale.map(indicator => (
+                                        <TableRow key={indicator.level}>
+                                            <TableCell className="font-medium">{indicator.level}</TableCell>
+                                            <TableCell>{indicator.description}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </div>
+                    </div>
+                </>
+            )}
+        </DialogContent>
+      </Dialog>
+
 
       <Dialog
         open={isEditDialogOpen}
