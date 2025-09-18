@@ -27,7 +27,6 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
-  DialogFooter,
 } from '@/components/ui/dialog';
 import {
   AlertDialog,
@@ -39,16 +38,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { Label } from '@/components/ui/label';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import {
   Accordion,
@@ -79,11 +68,15 @@ export default function CompetencyList() {
     setIsDeleteDialogOpen(true);
   };
 
-  const handleSaveChanges = () => {
+  const handleSaveChanges = (updatedCompetencyData: Omit<Competency, 'id'>) => {
     if (!selectedCompetency) return;
+    const updatedCompetency = {
+        ...selectedCompetency,
+        ...updatedCompetencyData
+    };
     setCompetencies(
       competencies.map((c) =>
-        c.id === selectedCompetency.id ? selectedCompetency : c
+        c.id === updatedCompetency.id ? updatedCompetency : c
       )
     );
     setIsEditDialogOpen(false);
@@ -117,15 +110,6 @@ export default function CompetencyList() {
       description: 'New competency has been defined.',
     });
   }
-
-  const handleFieldChange = (
-    field: keyof Omit<Competency, 'proficiencyScale'>,
-    value: string
-  ) => {
-    if (selectedCompetency) {
-      setSelectedCompetency({ ...selectedCompetency, [field]: value });
-    }
-  };
 
   return (
     <>
@@ -228,81 +212,20 @@ export default function CompetencyList() {
           }
         }}
       >
-        <DialogContent>
+        <DialogContent className="sm:max-w-2xl">
           <DialogHeader>
             <DialogTitle>Edit Competency</DialogTitle>
             <DialogDescription>
               Make changes to the competency here. Click save when you're done.
             </DialogDescription>
           </DialogHeader>
-          <div className="grid gap-4 py-4">
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="name" className="text-right">
-                Name
-              </Label>
-              <Input
-                id="name"
-                value={selectedCompetency?.name || ''}
-                onChange={(e) => handleFieldChange('name', e.target.value)}
-                className="col-span-3"
-              />
-            </div>
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="code" className="text-right">
-                Code
-              </Label>
-              <Input
-                id="code"
-                value={selectedCompetency?.code || ''}
-                onChange={(e) => handleFieldChange('code', e.target.value)}
-                className="col-span-3"
-              />
-            </div>
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="category" className="text-right">
-                Category
-              </Label>
-              <Select
-                value={selectedCompetency?.category}
-                onValueChange={(value) => handleFieldChange('category', value as any)}
-              >
-                <SelectTrigger className="col-span-3">
-                  <SelectValue placeholder="Select a category" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="Technical">Technical</SelectItem>
-                  <SelectItem value="Leadership">Leadership</SelectItem>
-                  <SelectItem value="Communication">Communication</SelectItem>
-                  <SelectItem value="Business Acumen">
-                    Business Acumen
-                  </SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="grid grid-cols-4 items-start gap-4">
-              <Label htmlFor="definition" className="text-right pt-2">
-                Definition
-              </Label>
-              <Textarea
-                id="definition"
-                value={selectedCompetency?.definition || ''}
-                onChange={(e) =>
-                  handleFieldChange('definition', e.target.value)
-                }
-                className="col-span-3"
-                rows={4}
-              />
-            </div>
-          </div>
-          <DialogFooter>
-            <Button
-              variant="outline"
-              onClick={() => setIsEditDialogOpen(false)}
-            >
-              Cancel
-            </Button>
-            <Button onClick={handleSaveChanges}>Save Changes</Button>
-          </DialogFooter>
+          {selectedCompetency && (
+             <DefineCompetencyForm 
+                competency={selectedCompetency}
+                onSave={handleSaveChanges} 
+                onCancel={() => setIsEditDialogOpen(false)} 
+            />
+          )}
         </DialogContent>
       </Dialog>
 
