@@ -212,17 +212,17 @@ export default function CompetencyDetailPage() {
                                     <Table>
                                         <TableHeader>
                                             <TableRow>
-                                                <TableHead className="w-[150px]">Rating Scale</TableHead>
-                                                <TableHead>Description</TableHead>
+                                                {behaviour.ratingScale.map((rating) => (
+                                                    <TableHead key={rating.level} className="text-center">{rating.level}</TableHead>
+                                                ))}
                                             </TableRow>
                                         </TableHeader>
                                         <TableBody>
-                                            {behaviour.ratingScale.map((rating) => (
-                                                <TableRow key={rating.level}>
-                                                    <TableCell className="font-medium">{rating.level}</TableCell>
-                                                    <TableCell>{rating.description || '-'}</TableCell>
-                                                </TableRow>
-                                            ))}
+                                            <TableRow>
+                                                {behaviour.ratingScale.map((rating) => (
+                                                    <TableCell key={rating.level}>{rating.description || '-'}</TableCell>
+                                                ))}
+                                            </TableRow>
                                         </TableBody>
                                     </Table>
                                 </div>
