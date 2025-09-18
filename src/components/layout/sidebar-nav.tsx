@@ -46,7 +46,9 @@ const navItems = [
         {
             label: 'Job Competency',
             subSubItems: [
-                { href: '/competencies', label: 'Job Competency List'},
+                { href: '/competencies', label: 'Job Title'},
+                { href: '/competencies', label: 'Job Role'},
+                { href: '/competencies', label: 'Job Family'},
             ]
         },
         { href: '/competencies', label: 'Parameter' },
