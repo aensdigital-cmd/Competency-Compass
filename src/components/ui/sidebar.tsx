@@ -555,6 +555,8 @@ const SidebarMenuButton = React.forwardRef<
   ) => {
     const Comp = asChild ? Slot : "button"
     const { isMobile, state } = useSidebar()
+    
+    const finalClassName = cn(sidebarMenuButtonVariants({ variant, size }), className)
 
     const button = (
       <Comp
@@ -562,13 +564,13 @@ const SidebarMenuButton = React.forwardRef<
         data-sidebar="menu-button"
         data-size={size}
         data-active={isActive}
-        className={cn(sidebarMenuButtonVariants({ variant, size }), className)}
+        className={asChild ? undefined : finalClassName}
         {...props}
       />
     )
 
     if (!tooltip) {
-      return button
+      return asChild ? <Slot className={finalClassName}>{button}</Slot> : button
     }
 
     if (typeof tooltip === "string") {
