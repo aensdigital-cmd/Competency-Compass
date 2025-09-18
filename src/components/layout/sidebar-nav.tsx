@@ -105,8 +105,10 @@ export default function SidebarNav() {
                                         <Collapsible>
                                             <CollapsibleTrigger asChild>
                                                 <SidebarMenuSubButton className="justify-between w-full group">
+                                                  <div className="flex items-center gap-2">
                                                     <span>{subItem.label}</span>
-                                                    <ChevronRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-90" />
+                                                  </div>
+                                                  <ChevronRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-90" />
                                                 </SidebarMenuSubButton>
                                             </CollapsibleTrigger>
                                             <CollapsibleContent>
@@ -116,7 +118,9 @@ export default function SidebarNav() {
                                                             <Collapsible key={subSubIndex}>
                                                                 <CollapsibleTrigger asChild>
                                                                     <SidebarMenuSubButton className="justify-between w-full group">
-                                                                        <span>{subSubItem.label}</span>
+                                                                        <div className="flex items-center gap-2">
+                                                                          <span>{subSubItem.label}</span>
+                                                                        </div>
                                                                         <ChevronRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-90" />
                                                                     </SidebarMenuSubButton>
                                                                 </CollapsibleTrigger>
@@ -159,8 +163,8 @@ export default function SidebarNav() {
                     isActive={pathname.startsWith(item.href)}
                 >
                     <Link href={item.href}>
-                    <item.icon />
-                    <span>{item.label}</span>
+                      <item.icon />
+                      <span>{item.label}</span>
                     </Link>
                 </SidebarMenuButton>
               )}
