@@ -6,6 +6,7 @@ import {
   BookCopy,
   Users,
   ChevronDown,
+  Cloud,
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -108,6 +109,24 @@ export default function Header() {
                     <DropdownMenuItem asChild><Link href="/ai-suggestions">AI Suggestions</Link></DropdownMenuItem>
                     <DropdownMenuItem asChild><Link href="/competencies">Parameter</Link></DropdownMenuItem>
                     <DropdownMenuItem asChild><Link href="/competencies">Position</Link></DropdownMenuItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
+            </NavigationMenuItem>
+             {/* Competency Dropdown */}
+             <NavigationMenuItem>
+                <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" className="gap-1">
+                        Competency <ChevronDown className="h-4 w-4" />
+                    </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="start">
+                        <DropdownMenuItem asChild>
+                            <Link href="/competencies">Competency Detail</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                            <Link href="/competencies">Assessment</Link>
+                        </DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
             </NavigationMenuItem>
