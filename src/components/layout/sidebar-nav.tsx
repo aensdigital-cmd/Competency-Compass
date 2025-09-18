@@ -21,7 +21,7 @@ import {
   Users,
   Settings,
   BookCopy,
-  Sitemap,
+  LayoutGrid,
   UserPlus,
   Cloud,
 } from 'lucide-react';
@@ -39,7 +39,7 @@ const navItems: NavItem[] = [
     {
         href: '/dashboard',
         label: 'Dashboard',
-        icon: Sitemap,
+        icon: LayoutGrid,
     },
     {
       href: '/employees',
@@ -126,10 +126,10 @@ export default function SidebarNav() {
               isActive={pathname.startsWith(item.href)}
               href={item.href}
             >
-                <>
+                <Link href={item.href}>
                   <item.icon />
                   <span>{item.label}</span>
-                </>
+                </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         );

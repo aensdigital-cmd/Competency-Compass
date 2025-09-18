@@ -9,7 +9,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import {
-  Sitemap,
+  LayoutGrid,
   Users,
   UserPlus,
   Cloud,
@@ -19,7 +19,7 @@ import {
 import { cn } from '@/lib/utils';
 
 const navItems = [
-  { href: '/organization', icon: Sitemap, label: 'Organization' },
+  { href: '/organization', icon: LayoutGrid, label: 'Organization' },
   { href: '/employees', icon: Users, label: 'Workforce' },
   { href: '/recruitment', icon: UserPlus, label: 'Recruitment' },
   { href: '/competencies', icon: Cloud, label: 'Competency' },
