@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/table';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { competencies as initialCompetencies } from '@/lib/placeholder-data';
-import { MoreHorizontal, PlusCircle, ArrowUpDown } from 'lucide-react';
+import { MoreHorizontal, PlusCircle, ArrowUpDown, Search } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import {
   DropdownMenu,
@@ -40,6 +40,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { useToast } from '@/hooks/use-toast';
 import { DefineCompetencyForm } from './define-competency-form';
+import { Input } from '@/components/ui/input';
 
 type SortKey = keyof Competency;
 type SortDirection = 'asc' | 'desc';
@@ -54,6 +55,7 @@ export default function CompetencyList() {
     useState<Competency | null>(null);
   const { toast } = useToast();
   const [sortConfig, setSortConfig] = useState<{ key: SortKey; direction: SortDirection } | null>({ key: 'name', direction: 'asc' });
+  const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
     const storedCompetencies = localStorage.getItem('competencies');
@@ -64,8 +66,20 @@ export default function CompetencyList() {
     }
   }, []);
 
+  const filteredCompetencies = useMemo(() => {
+    const lowercasedQuery = searchQuery.toLowerCase();
+    if (!lowercasedQuery) {
+      return competencies;
+    }
+    return competencies.filter(competency =>
+      competency.name.toLowerCase().includes(lowercasedQuery) ||
+      competency.category.toLowerCase().includes(lowercasedQuery) ||
+      (competency.code && competency.code.toLowerCase().includes(lowercasedQuery))
+    );
+  }, [competencies, searchQuery]);
+
   const sortedCompetencies = useMemo(() => {
-    let sortableItems = [...competencies];
+    let sortableItems = [...filteredCompetencies];
     if (sortConfig !== null) {
       sortableItems.sort((a, b) => {
         if (a[sortConfig.key] < b[sortConfig.key]) {
@@ -78,7 +92,7 @@ export default function CompetencyList() {
       });
     }
     return sortableItems;
-  }, [competencies, sortConfig]);
+  }, [filteredCompetencies, sortConfig]);
 
 
   const requestSort = (key: SortKey) => {
@@ -165,10 +179,22 @@ export default function CompetencyList() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle>Competency Library</CardTitle>
-          <Button onClick={() => setIsAddDialogOpen(true)}>
-            <PlusCircle />
-            Define Competency
-          </Button>
+          <div className="flex items-center gap-2">
+            <div className="relative">
+                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                <Input
+                    type="search"
+                    placeholder="Search competencies..."
+                    className="pl-8 sm:w-[300px]"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                />
+            </div>
+            <Button onClick={() => setIsAddDialogOpen(true)}>
+                <PlusCircle />
+                Define Competency
+            </Button>
+          </div>
         </CardHeader>
         <CardContent>
           <div className="rounded-md border">
@@ -192,42 +218,50 @@ export default function CompetencyList() {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {sortedCompetencies.map((c) => (
-                        <TableRow key={c.id}>
-                            <TableCell className="font-medium">
-                                <div className="flex flex-col">
-                                    <span className="font-semibold">{c.name}</span>
-                                    {c.code && <span className="text-sm text-muted-foreground">{c.code}</span>}
-                                </div>
-                            </TableCell>
-                            <TableCell><Badge variant="outline">{c.category}</Badge></TableCell>
-                            <TableCell className="max-w-sm truncate">{c.definition}</TableCell>
-                            <TableCell>
-                                <DropdownMenu>
-                                <DropdownMenuTrigger asChild>
-                                    <Button aria-haspopup="true" size="icon" variant="ghost">
-                                    <MoreHorizontal className="h-4 w-4" />
-                                    <span className="sr-only">Toggle menu</span>
-                                    </Button>
-                                </DropdownMenuTrigger>
-                                <DropdownMenuContent align="end">
-                                    <DropdownMenuItem onClick={() => handleViewClick(c)}>
-                                        View Details
-                                    </DropdownMenuItem>
-                                    <DropdownMenuItem onClick={() => handleEditClick(c)}>
-                                        Edit
-                                    </DropdownMenuItem>
-                                    <DropdownMenuItem
-                                    onClick={() => handleDeleteClick(c)}
-                                    className="text-destructive"
-                                    >
-                                    Delete
-                                    </DropdownMenuItem>
-                                </DropdownMenuContent>
-                                </DropdownMenu>
+                    {sortedCompetencies.length > 0 ? (
+                        sortedCompetencies.map((c) => (
+                            <TableRow key={c.id}>
+                                <TableCell className="font-medium">
+                                    <div className="flex flex-col">
+                                        <span className="font-semibold">{c.name}</span>
+                                        {c.code && <span className="text-sm text-muted-foreground">{c.code}</span>}
+                                    </div>
+                                </TableCell>
+                                <TableCell><Badge variant="outline">{c.category}</Badge></TableCell>
+                                <TableCell className="max-w-sm truncate">{c.definition}</TableCell>
+                                <TableCell>
+                                    <DropdownMenu>
+                                    <DropdownMenuTrigger asChild>
+                                        <Button aria-haspopup="true" size="icon" variant="ghost">
+                                        <MoreHorizontal className="h-4 w-4" />
+                                        <span className="sr-only">Toggle menu</span>
+                                        </Button>
+                                    </DropdownMenuTrigger>
+                                    <DropdownMenuContent align="end">
+                                        <DropdownMenuItem onClick={() => handleViewClick(c)}>
+                                            View Details
+                                        </DropdownMenuItem>
+                                        <DropdownMenuItem onClick={() => handleEditClick(c)}>
+                                            Edit
+                                        </DropdownMenuItem>
+                                        <DropdownMenuItem
+                                        onClick={() => handleDeleteClick(c)}
+                                        className="text-destructive"
+                                        >
+                                        Delete
+                                        </DropdownMenuItem>
+                                    </DropdownMenuContent>
+                                    </DropdownMenu>
+                                </TableCell>
+                            </TableRow>
+                        ))
+                    ) : (
+                        <TableRow>
+                            <TableCell colSpan={4} className="h-24 text-center">
+                                No results found.
                             </TableCell>
                         </TableRow>
-                    ))}
+                    )}
                 </TableBody>
             </Table>
           </div>
