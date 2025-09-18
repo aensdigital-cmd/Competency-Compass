@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   Table,
   TableBody,
@@ -49,7 +50,6 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 
-
 export function CompetencyListTable({ initialData }: { initialData: CompetencySetting[] }) {
   const [data, setData] = useState<CompetencySetting[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
@@ -58,6 +58,7 @@ export function CompetencyListTable({ initialData }: { initialData: CompetencySe
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const { toast } = useToast();
+  const router = useRouter();
 
   useEffect(() => {
     try {
@@ -142,6 +143,10 @@ export function CompetencyListTable({ initialData }: { initialData: CompetencySe
     });
   };
 
+  const handleRowClick = (id: string) => {
+    router.push(`/settings/competency/${id}`);
+  }
+
   return (
     <>
       <Card>
@@ -213,8 +218,12 @@ export function CompetencyListTable({ initialData }: { initialData: CompetencySe
               </TableHeader>
               <TableBody>
                 {filteredData.map((item) => (
-                  <TableRow key={item.id}>
-                    <TableCell>
+                  <TableRow 
+                    key={item.id}
+                    onClick={() => handleRowClick(item.id)}
+                    className="cursor-pointer"
+                  >
+                    <TableCell onClick={(e) => e.stopPropagation()}>
                       <Checkbox
                         checked={selectedRows.has(item.id)}
                         onCheckedChange={() => handleSelectRow(item.id)}
