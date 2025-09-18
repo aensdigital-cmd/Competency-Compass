@@ -56,8 +56,8 @@ export function DefineCompetencyForm({ onSave, onCancel, competency }: DefineCom
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <form onSubmit={handleSubmit} className="grid grid-rows-[1fr_auto] gap-6 max-h-[80vh]">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 overflow-y-auto pr-4">
         <div className="space-y-2">
           <Label htmlFor="competency-name">Competency Name</Label>
           <Input
@@ -103,54 +103,53 @@ export function DefineCompetencyForm({ onSave, onCancel, competency }: DefineCom
             required
           />
         </div>
-      </div>
-
-      <div className="space-y-4">
-        <h4 className="font-medium text-lg">Skala Kecakapan</h4>
-        <div className="space-y-4 max-h-60 overflow-y-auto pr-2">
-          {proficiencyScale.map((scale, index) => (
-            <div key={index} className="flex items-start gap-4 p-4 border rounded-md">
-                <div className="grid grid-cols-1 md:grid-cols-[80px_1fr] gap-4 flex-1">
-                    <div className="space-y-2">
-                        <Label htmlFor={`level-${index}`}>Level</Label>
-                        <Input
-                            id={`level-${index}`}
-                            type="number"
-                            value={scale.level}
-                            onChange={(e) => handleScaleChange(index, 'level', parseInt(e.target.value))}
-                            min={1}
-                        />
-                    </div>
-                    <div className="space-y-2">
-                        <Label htmlFor={`indicator-${index}`}>Indicator</Label>
-                        <Textarea
-                            id={`indicator-${index}`}
-                            value={scale.description}
-                            onChange={(e) => handleScaleChange(index, 'description', e.target.value)}
-                            rows={2}
-                        />
-                    </div>
-              </div>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                onClick={() => handleRemoveScale(index)}
-                className="shrink-0 mt-6"
-              >
-                <X className="h-4 w-4" />
-                <span className="sr-only">Remove Scale</span>
-              </Button>
+        <div className="space-y-4 md:col-span-2">
+            <h4 className="font-medium text-lg">Skala Kecakapan</h4>
+            <div className="space-y-4">
+            {proficiencyScale.map((scale, index) => (
+                <div key={index} className="flex items-start gap-4 p-4 border rounded-md">
+                    <div className="grid grid-cols-1 md:grid-cols-[80px_1fr] gap-4 flex-1">
+                        <div className="space-y-2">
+                            <Label htmlFor={`level-${index}`}>Level</Label>
+                            <Input
+                                id={`level-${index}`}
+                                type="number"
+                                value={scale.level}
+                                onChange={(e) => handleScaleChange(index, 'level', parseInt(e.target.value))}
+                                min={1}
+                            />
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor={`indicator-${index}`}>Indicator</Label>
+                            <Textarea
+                                id={`indicator-${index}`}
+                                value={scale.description}
+                                onChange={(e) => handleScaleChange(index, 'description', e.target.value)}
+                                rows={2}
+                            />
+                        </div>
+                </div>
+                <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => handleRemoveScale(index)}
+                    className="shrink-0 mt-6"
+                >
+                    <X className="h-4 w-4" />
+                    <span className="sr-only">Remove Scale</span>
+                </Button>
+                </div>
+            ))}
             </div>
-          ))}
+            <Button type="button" variant="outline" onClick={handleAddScale}>
+            <PlusCircle />
+            Add Level
+            </Button>
         </div>
-        <Button type="button" variant="outline" onClick={handleAddScale}>
-          <PlusCircle />
-          Add Level
-        </Button>
       </div>
 
-      <div className="flex justify-end gap-2 pt-4">
+      <div className="flex justify-end gap-2 pt-4 border-t">
         <Button type="button" variant="outline" onClick={onCancel}>
           Cancel
         </Button>
