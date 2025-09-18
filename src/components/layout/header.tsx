@@ -122,7 +122,8 @@ export default function Header() {
                     </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="start">
-                        <DropdownMenuItem asChild><Link href="/competencies">Competency List</Link></DropdownMenuItem>
+                        <DropdownMenuItem asChild><Link href="/competencies">Competency Detail</Link></DropdownMenuItem>
+                        <DropdownMenuItem asChild><Link href="#">Assessment</Link></DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
             </NavigationMenuItem>
