@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/table';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { competencies as initialCompetencies } from '@/lib/placeholder-data';
-import { MoreHorizontal } from 'lucide-react';
+import { MoreHorizontal, PlusCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import {
   DropdownMenu,
@@ -50,6 +50,12 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
 
 export default function CompetencyList() {
   const [competencies, setCompetencies] =
@@ -97,7 +103,7 @@ export default function CompetencyList() {
   };
 
   const handleFieldChange = (
-    field: keyof Competency,
+    field: keyof Omit<Competency, 'proficiencyScale'>,
     value: string
   ) => {
     if (selectedCompetency) {
@@ -112,28 +118,16 @@ export default function CompetencyList() {
           <CardTitle>Competency Library</CardTitle>
         </CardHeader>
         <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Competency</TableHead>
-                <TableHead>Category</TableHead>
-                <TableHead>Description</TableHead>
-                <TableHead>
-                  <span className="sr-only">Actions</span>
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {competencies.map((c) => (
-                <TableRow key={c.id}>
-                  <TableCell className="font-medium">{c.name}</TableCell>
-                  <TableCell>
-                    <Badge variant="outline">{c.category}</Badge>
-                  </TableCell>
-                  <TableCell className="text-muted-foreground">
-                    {c.description}
-                  </TableCell>
-                  <TableCell>
+          <Accordion type="single" collapsible className="w-full">
+            {competencies.map((c) => (
+              <AccordionItem value={c.id} key={c.id}>
+                <div className="flex items-center">
+                    <AccordionTrigger className="flex-1">
+                        <div className="flex items-center gap-4">
+                            <span className="font-semibold text-lg">{c.name} {c.code && `(${c.code})`}</span>
+                            <Badge variant="outline">{c.category}</Badge>
+                        </div>
+                    </AccordionTrigger>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button aria-haspopup="true" size="icon" variant="ghost">
@@ -153,11 +147,37 @@ export default function CompetencyList() {
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+                </div>
+                <AccordionContent>
+                    <div className="space-y-4 pl-2">
+                        <div>
+                            <h4 className="font-semibold">Definisi</h4>
+                            <p className="text-muted-foreground">{c.definition}</p>
+                        </div>
+                        <div>
+                            <h4 className="font-semibold">Skala Kecakapan</h4>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[100px]">Level</TableHead>
+                                        <TableHead>Indikator</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {c.proficiencyScale.map(indicator => (
+                                        <TableRow key={indicator.level}>
+                                            <TableCell className="font-medium">{indicator.level}</TableCell>
+                                            <TableCell>{indicator.description}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </div>
+                    </div>
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </CardContent>
       </Card>
 
@@ -191,12 +211,23 @@ export default function CompetencyList() {
               />
             </div>
             <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="code" className="text-right">
+                Code
+              </Label>
+              <Input
+                id="code"
+                value={selectedCompetency?.code || ''}
+                onChange={(e) => handleFieldChange('code', e.target.value)}
+                className="col-span-3"
+              />
+            </div>
+            <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="category" className="text-right">
                 Category
               </Label>
               <Select
                 value={selectedCompetency?.category}
-                onValueChange={(value) => handleFieldChange('category', value)}
+                onValueChange={(value) => handleFieldChange('category', value as any)}
               >
                 <SelectTrigger className="col-span-3">
                   <SelectValue placeholder="Select a category" />
@@ -212,14 +243,14 @@ export default function CompetencyList() {
               </Select>
             </div>
             <div className="grid grid-cols-4 items-start gap-4">
-              <Label htmlFor="description" className="text-right pt-2">
-                Description
+              <Label htmlFor="definition" className="text-right pt-2">
+                Definition
               </Label>
               <Textarea
-                id="description"
-                value={selectedCompetency?.description || ''}
+                id="definition"
+                value={selectedCompetency?.definition || ''}
                 onChange={(e) =>
-                  handleFieldChange('description', e.target.value)
+                  handleFieldChange('definition', e.target.value)
                 }
                 className="col-span-3"
                 rows={4}

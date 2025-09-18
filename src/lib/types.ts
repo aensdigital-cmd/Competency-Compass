@@ -9,11 +9,18 @@ export type Employee = {
   hireDate: string;
 };
 
+export type ProficiencyIndicator = {
+  level: number;
+  description: string;
+};
+
 export type Competency = {
   id: string;
   name: string;
-  description: string;
+  code?: string;
+  definition: string;
   category: 'Technical' | 'Leadership' | 'Communication' | 'Business Acumen';
+  proficiencyScale: ProficiencyIndicator[];
 };
 
 export type SkillLevel = 'Novice' | 'Beginner' | 'Intermediate' | 'Advanced' | 'Expert';

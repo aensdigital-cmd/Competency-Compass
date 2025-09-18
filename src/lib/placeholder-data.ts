@@ -12,14 +12,62 @@ export const employees: Employee[] = [
 ];
 
 export const competencies: Competency[] = [
-  { id: 'c1', name: 'React Development', description: 'Building user interfaces with React.', category: 'Technical' },
-  { id: 'c2', name: 'Project Management', description: 'Planning, executing, and closing projects.', category: 'Leadership' },
-  { id: 'c3', name: 'User Research', description: 'Understanding user behaviors and needs.', category: 'Technical' },
-  { id: 'c4', name: 'Data Analysis', description: 'Interpreting data to inform business decisions.', category: 'Technical' },
-  { id: 'c5', name: 'Public Speaking', description: 'Delivering effective presentations.', category: 'Communication' },
-  { id: 'c6', name: 'Strategic Planning', description: 'Defining and implementing long-term goals.', category: 'Business Acumen' },
-  { id: 'c7', name: 'Cloud Infrastructure (AWS)', description: 'Managing and deploying applications on AWS.', category: 'Technical'},
-  { id: 'c8', name: 'Conflict Resolution', description: 'Mediating disputes and finding solutions.', category: 'Communication'},
+  {
+    id: 'c1',
+    name: 'React Development',
+    code: 'T01',
+    definition: 'Kemampuan untuk membangun antarmuka pengguna yang kompleks dan dapat digunakan kembali menggunakan pustaka React.js.',
+    category: 'Technical',
+    proficiencyScale: [
+      { level: 1, description: 'Memahami konsep dasar JSX, komponen, props, dan state.' },
+      { level: 2, description: 'Mampu membuat aplikasi React sederhana dan mengelola state dengan hook.' },
+      { level: 3, description: 'Menerapkan perutean sisi klien, mengelola state global, dan mengambil data dari API.' },
+      { level: 4, description: 'Mengoptimalkan kinerja aplikasi, menerapkan pengujian, dan memahami pola-pola lanjutan.' },
+      { level: 5, description: 'Merancang arsitektur aplikasi React yang besar, dapat diskalakan, dan dapat dipelihara.' },
+    ],
+  },
+  {
+    id: 'c2',
+    name: 'Project Management',
+    code: 'L01',
+    definition: 'Kemampuan untuk merencanakan, melaksanakan, dan menyelesaikan proyek secara efisien untuk mencapai tujuan tertentu.',
+    category: 'Leadership',
+    proficiencyScale: [
+      { level: 1, description: 'Memahami siklus hidup proyek dan terminologi dasar.' },
+      { level: 2, description: 'Membuat rencana proyek dasar dan melacak kemajuan terhadap milestone.' },
+      { level: 3, description: 'Mengelola risiko, sumber daya, dan komunikasi pemangku kepentingan untuk proyek-proyek kecil.' },
+      { level: 4, description: 'Memimpin proyek kompleks, mengelola anggaran, dan menerapkan metodologi manajemen proyek.' },
+      { level: 5, description: 'Mengelola beberapa proyek secara bersamaan, membimbing manajer proyek junior, dan menyelaraskan proyek dengan tujuan strategis.' },
+    ],
+  },
+  {
+    id: 'c3',
+    name: 'User Research',
+    code: 'T02',
+    definition: 'Kemampuan untuk memahami perilaku, kebutuhan, dan motivasi pengguna melalui teknik observasi dan umpan balik.',
+    category: 'Technical',
+    proficiencyScale: [
+        { level: 1, description: 'Memahami pentingnya riset pengguna dan dapat melakukan wawancara pengguna sederhana.' },
+        { level: 2, description: 'Membuat persona pengguna dan melakukan pengujian kegunaan dasar.' },
+        { level: 3, description: 'Merancang dan melaksanakan studi riset pengguna campuran dan menganalisis data kualitatif.' },
+        { level: 4, description: 'Memanfaatkan metode riset lanjutan dan menerjemahkan temuan menjadi wawasan yang dapat ditindaklanjuti.' },
+        { level: 5, description: 'Mengembangkan strategi riset pengguna, membimbing peneliti lain, dan memengaruhi peta jalan produk.' },
+    ],
+  },
+  {
+    id: 'c4',
+    name: 'Data Analysis',
+    code: 'T03',
+    definition: 'Kemampuan untuk memeriksa, membersihkan, mengubah, dan memodelkan data dengan tujuan menemukan informasi yang berguna.',
+    category: 'Technical',
+    proficiencyScale: [
+        { level: 1, description: 'Mampu melakukan analisis data deskriptif dasar menggunakan spreadsheet.' },
+        { level: 2, description: 'Menggunakan alat statistik untuk menganalisis kumpulan data dan memvisualisasikan temuan.' },
+        { level: 3, description: 'Menerapkan teknik pemodelan statistik dan menafsirkan hasilnya.' },
+        { level: 4, description: 'Mengembangkan model prediktif dan menggunakan data besar untuk mendorong keputusan bisnis.' },
+        { level: 5, description: 'Memimpin inisiatif ilmu data, merancang eksperimen, dan mengomunikasikan wawasan kompleks kepada pemangku kepentingan.' },
+    ],
+  },
 ];
 
 const allSkillLevels: SkillLevel[] = ['Novice', 'Beginner', 'Intermediate', 'Advanced', 'Expert'];
@@ -28,20 +76,16 @@ export const employeeCompetencies: Record<string, EmployeeCompetency[]> = {
   '1': [
     { competency: competencies[0], currentLevel: 'Expert', targetLevel: 'Expert', assessments: [] },
     { competency: competencies[1], currentLevel: 'Advanced', targetLevel: 'Expert', assessments: [] },
-    { competency: competencies[7], currentLevel: 'Intermediate', targetLevel: 'Advanced', assessments: [] },
   ],
   '2': [
     { competency: competencies[1], currentLevel: 'Expert', targetLevel: 'Expert', assessments: [] },
-    { competency: competencies[5], currentLevel: 'Advanced', targetLevel: 'Expert', assessments: [] },
     { competency: competencies[2], currentLevel: 'Advanced', targetLevel: 'Expert', assessments: [] },
   ],
   '3': [
     { competency: competencies[2], currentLevel: 'Expert', targetLevel: 'Expert', assessments: [] },
-    { competency: competencies[4], currentLevel: 'Intermediate', targetLevel: 'Advanced', assessments: [] },
   ],
   '4': [
     { competency: competencies[3], currentLevel: 'Expert', targetLevel: 'Expert', assessments: [] },
-    { competency: competencies[4], currentLevel: 'Advanced', targetLevel: 'Advanced', assessments: [] },
   ],
   '6': [
       { competency: competencies[0], currentLevel: 'Beginner', targetLevel: 'Intermediate', assessments: [] },
