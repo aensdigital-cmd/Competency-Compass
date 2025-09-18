@@ -104,7 +104,7 @@ export function DefineCompetencyForm({ onSave, onCancel, competency }: DefineCom
           />
         </div>
         <div className="space-y-4 md:col-span-2">
-            <h4 className="font-medium text-lg">Skala Kecakapan</h4>
+            <h4 className="font-medium text-lg">Proficiency Scale</h4>
             <div className="space-y-4">
             {proficiencyScale.map((scale, index) => (
                 <div key={index} className="flex items-start gap-4 p-4 border rounded-md">
@@ -143,7 +143,7 @@ export function DefineCompetencyForm({ onSave, onCancel, competency }: DefineCom
             ))}
             </div>
             <Button type="button" variant="outline" onClick={handleAddScale}>
-            <PlusCircle />
+            <PlusCircle className="h-4 w-4 mr-2" />
             Add Level
             </Button>
         </div>

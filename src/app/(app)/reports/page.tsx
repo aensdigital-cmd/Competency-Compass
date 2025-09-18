@@ -18,7 +18,7 @@ export default function ReportsPage() {
         description="Analyze competency data to identify trends and gaps."
       >
         <Button variant="outline">
-          <FileDown />
+          <FileDown className="h-4 w-4 mr-2" />
           Export All Data
         </Button>
       </PageHeader>

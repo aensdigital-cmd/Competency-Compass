@@ -371,7 +371,7 @@ export default function EmployeeTable() {
                 ))}
               </div>
               <Button variant="outline" size="sm" className="mt-4" onClick={handleAddCompetency}>
-                <PlusCircle />
+                <PlusCircle className="h-4 w-4 mr-2" />
                 Assign Competency
               </Button>
             </div>
@@ -402,5 +402,3 @@ export default function EmployeeTable() {
     </>
   );
 }
-
-    

@@ -11,7 +11,7 @@ export default function EmployeesPage() {
         description="Manage your organization's employee profiles."
       >
         <Button>
-          <PlusCircle />
+          <PlusCircle className="h-4 w-4 mr-2" />
           Add Employee
         </Button>
       </PageHeader>

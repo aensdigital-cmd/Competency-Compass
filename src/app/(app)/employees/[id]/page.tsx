@@ -20,7 +20,7 @@ export default function EmployeeDetailPage({ params }: { params: { id: string } 
       <PageHeader title={employee.name} description={`Profile for ${employee.role}`}>
         <Button variant="outline" asChild>
           <Link href="/employees">
-            <ArrowLeft />
+            <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Employees
           </Link>
         </Button>

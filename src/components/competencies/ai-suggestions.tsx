@@ -63,9 +63,9 @@ export default function AiSuggestions() {
             </div>
             <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading ? (
-                    <Loader2 className="animate-spin" />
+                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
                 ) : (
-                    <Wand2 />
+                    <Wand2 className="h-4 w-4 mr-2" />
                 )}
                 <span>{isLoading ? 'Generating...' : 'Get Suggestions'}</span>
             </Button>
@@ -73,7 +73,7 @@ export default function AiSuggestions() {
 
         {suggestions.length > 0 && (
             <div className="space-y-3 pt-4">
-                <h4 className="font-semibold flex items-center gap-2"><CheckCircle className="text-primary"/> Suggested Competencies</h4>
+                <h4 className="font-semibold flex items-center gap-2"><CheckCircle className="text-primary h-5 w-5"/> Suggested Competencies</h4>
                 <div className="rounded-md border">
                     <Table>
                         <TableHeader>
