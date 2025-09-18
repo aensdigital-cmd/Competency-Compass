@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { Competency } from '@/lib/types';
 import {
   Table,
@@ -49,14 +49,28 @@ import { DefineCompetencyForm } from './define-competency-form';
 
 
 export default function CompetencyList() {
-  const [competencies, setCompetencies] =
-    useState<Competency[]>(initialCompetencies);
+  const [competencies, setCompetencies] = useState<Competency[]>([]);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [selectedCompetency, setSelectedCompetency] =
     useState<Competency | null>(null);
   const { toast } = useToast();
+
+  useEffect(() => {
+    const storedCompetencies = localStorage.getItem('competencies');
+    if (storedCompetencies) {
+      setCompetencies(JSON.parse(storedCompetencies));
+    } else {
+      setCompetencies(initialCompetencies);
+    }
+  }, []);
+
+  const updateAndStoreCompetencies = (newCompetencies: Competency[]) => {
+    setCompetencies(newCompetencies);
+    localStorage.setItem('competencies', JSON.stringify(newCompetencies));
+  };
+
 
   const handleEditClick = (competency: Competency) => {
     setSelectedCompetency({ ...competency });
@@ -74,11 +88,10 @@ export default function CompetencyList() {
         ...selectedCompetency,
         ...updatedCompetencyData
     };
-    setCompetencies(
-      competencies.map((c) =>
+    const newCompetencies = competencies.map((c) =>
         c.id === updatedCompetency.id ? updatedCompetency : c
-      )
-    );
+      );
+    updateAndStoreCompetencies(newCompetencies);
     setIsEditDialogOpen(false);
     setSelectedCompetency(null);
     toast({
@@ -89,7 +102,8 @@ export default function CompetencyList() {
 
   const handleDeleteConfirm = () => {
     if (!selectedCompetency) return;
-    setCompetencies(competencies.filter((c) => c.id !== selectedCompetency.id));
+    const newCompetencies = competencies.filter((c) => c.id !== selectedCompetency.id);
+    updateAndStoreCompetencies(newCompetencies);
     setIsDeleteDialogOpen(false);
     setSelectedCompetency(null);
     toast({
@@ -100,10 +114,11 @@ export default function CompetencyList() {
 
   const handleAddCompetency = (newCompetencyData: Omit<Competency, 'id'>) => {
     const newCompetency: Competency = {
-      id: `c${competencies.length + 1}`,
+      id: `c${Date.now()}`,
       ...newCompetencyData
     };
-    setCompetencies([...competencies, newCompetency]);
+    const newCompetencies = [...competencies, newCompetency];
+    updateAndStoreCompetencies(newCompetencies);
     setIsAddDialogOpen(false);
     toast({
       title: 'Success',
@@ -185,7 +200,6 @@ export default function CompetencyList() {
         </CardContent>
       </Card>
 
-       {/* Add Dialog */}
       <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
         <DialogContent className="sm:max-w-2xl">
           <DialogHeader>
@@ -201,8 +215,6 @@ export default function CompetencyList() {
         </DialogContent>
       </Dialog>
 
-
-      {/* Edit Dialog */}
       <Dialog
         open={isEditDialogOpen}
         onOpenChange={(open) => {
@@ -229,7 +241,6 @@ export default function CompetencyList() {
         </DialogContent>
       </Dialog>
 
-      {/* Delete Confirmation Dialog */}
       <AlertDialog
         open={isDeleteDialogOpen}
         onOpenChange={setIsDeleteDialogOpen}
