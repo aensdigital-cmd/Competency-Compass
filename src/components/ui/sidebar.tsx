@@ -69,6 +69,11 @@ const SidebarProvider = React.forwardRef<
   ) => {
     const isMobile = useIsMobile()
     const [openMobile, setOpenMobile] = React.useState(false)
+    const [isMounted, setIsMounted] = React.useState(false)
+
+    React.useEffect(() => {
+        setIsMounted(true)
+    }, [])
 
     // This is the internal state of the sidebar.
     // We use openProp and setOpenProp for control from outside the component.
@@ -121,12 +126,12 @@ const SidebarProvider = React.forwardRef<
         state,
         open,
         setOpen,
-        isMobile,
+        isMobile: isMounted ? isMobile : false,
         openMobile,
         setOpenMobile,
         toggleSidebar,
       }),
-      [state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar]
+      [state, open, setOpen, isMobile, isMounted, openMobile, setOpenMobile, toggleSidebar]
     )
 
     return (
@@ -176,6 +181,11 @@ const Sidebar = React.forwardRef<
     ref
   ) => {
     const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
+    const [isMounted, setIsMounted] = React.useState(false)
+
+    React.useEffect(() => {
+        setIsMounted(true)
+    }, [])
 
     if (collapsible === "none") {
       return (
@@ -190,6 +200,10 @@ const Sidebar = React.forwardRef<
           {children}
         </div>
       )
+    }
+    
+    if (!isMounted) {
+        return null;
     }
 
     if (isMobile) {
@@ -556,23 +570,36 @@ const SidebarMenuButton = React.forwardRef<
     const Comp = asChild ? Slot : "button"
     const { isMobile, state } = useSidebar()
     
-    const finalClassName = cn(sidebarMenuButtonVariants({ variant, size }), className)
-
+    const finalClassName = cn(sidebarMenuButtonVariants({ variant, size, className }))
+    
     const button = (
       <Comp
         ref={ref}
         data-sidebar="menu-button"
         data-size={size}
         data-active={isActive}
-        className={asChild ? undefined : finalClassName}
+        className={finalClassName}
         {...props}
       />
     )
 
-    if (!tooltip) {
-      return asChild ? <Slot className={finalClassName}>{button}</Slot> : button
+    if (asChild) {
+      return (
+        <Slot
+          ref={ref}
+          data-sidebar="menu-button"
+          data-size={size}
+          data-active={isActive}
+          className={finalClassName}
+          {...props}
+        />
+      );
     }
-
+    
+    if (!tooltip) {
+      return button
+    }
+    
     if (typeof tooltip === "string") {
       tooltip = {
         children: tooltip,
