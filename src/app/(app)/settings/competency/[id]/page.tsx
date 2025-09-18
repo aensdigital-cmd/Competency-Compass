@@ -34,7 +34,6 @@ import { ArrowLeft, Edit, Trash2 } from 'lucide-react';
 import { PageHeader } from '@/components/shared/page-header';
 import { competencySettingsData } from '@/lib/placeholder-data';
 import { Separator } from '@/components/ui/separator';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 export default function CompetencyDetailPage() {
   const [competency, setCompetency] = useState<CompetencySetting | null>(null);
@@ -208,23 +207,13 @@ export default function CompetencyDetailPage() {
                         {competency.behaviours.map((behaviour) => (
                             <div key={behaviour.id}>
                                 <h4 className="font-semibold text-base mb-2">{behaviour.name}</h4>
-                                <div className="border rounded-md">
-                                    <Table>
-                                        <TableHeader>
-                                            <TableRow>
-                                                {behaviour.ratingScale.map((rating) => (
-                                                    <TableHead key={rating.level} className="text-center">{rating.level}</TableHead>
-                                                ))}
-                                            </TableRow>
-                                        </TableHeader>
-                                        <TableBody>
-                                            <TableRow>
-                                                {behaviour.ratingScale.map((rating) => (
-                                                    <TableCell key={rating.level}>{rating.description || '-'}</TableCell>
-                                                ))}
-                                            </TableRow>
-                                        </TableBody>
-                                    </Table>
+                                <div className="space-y-2">
+                                    {behaviour.ratingScale.map((rating) => (
+                                        <div key={rating.level} className="grid grid-cols-[30px_1fr] items-start">
+                                            <span className="font-medium">{rating.level}</span>
+                                            <p className="text-muted-foreground">{rating.description || '-'}</p>
+                                        </div>
+                                    ))}
                                 </div>
                             </div>
                         ))}
