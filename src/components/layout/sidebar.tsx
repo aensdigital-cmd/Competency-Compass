@@ -12,7 +12,6 @@ import {
   LayoutGrid,
   Users,
   UserPlus,
-  Cloud,
   Settings,
   BookCopy,
 } from 'lucide-react';
@@ -22,7 +21,6 @@ const navItems = [
   { href: '/organization', icon: LayoutGrid, label: 'Organization' },
   { href: '/employees', icon: Users, label: 'Workforce' },
   { href: '/recruitment', icon: UserPlus, label: 'Recruitment' },
-  { href: '/competencies', icon: Cloud, label: 'Competency' },
 ];
 
 export default function Sidebar() {
