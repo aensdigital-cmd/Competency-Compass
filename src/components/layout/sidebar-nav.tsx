@@ -89,7 +89,7 @@ export default function SidebarNav() {
               {'isMenu' in item ? (
                  <Collapsible>
                     <CollapsibleTrigger asChild>
-                         <SidebarMenuButton className='justify-between w-full'>
+                         <SidebarMenuButton className='justify-between w-full group'>
                             <div className='flex items-center gap-2'>
                                 <item.icon />
                                 <span>{item.label}</span>
@@ -98,30 +98,30 @@ export default function SidebarNav() {
                         </SidebarMenuButton>
                     </CollapsibleTrigger>
                     <CollapsibleContent>
-                        <SidebarMenuSub>
+                        <SidebarMenuSub className="pl-4">
                              {item.subItems?.map((subItem, subIndex) => (
                                 <SidebarMenuSubItem key={subIndex}>
                                     {'subSubItems' in subItem ? (
                                         <Collapsible>
-                                            <CollapsibleTrigger className="w-full">
+                                            <CollapsibleTrigger className="w-full group">
                                                 <SidebarMenuSubButton className="justify-between w-full">
                                                     <span>{subItem.label}</span>
                                                     <ChevronRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-90" />
                                                 </SidebarMenuSubButton>
                                             </CollapsibleTrigger>
                                             <CollapsibleContent>
-                                                <SidebarMenuSub>
+                                                <SidebarMenuSub className="pl-4">
                                                     {subItem.subSubItems?.map((subSubItem, subSubIndex) => (
                                                          'subSubItems' in subSubItem ? (
                                                             <Collapsible key={subSubIndex}>
-                                                                <CollapsibleTrigger className="w-full">
+                                                                <CollapsibleTrigger className="w-full group">
                                                                     <SidebarMenuSubButton className="justify-between w-full">
                                                                         <span>{subSubItem.label}</span>
                                                                         <ChevronRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-90" />
                                                                     </SidebarMenuSubButton>
                                                                 </CollapsibleTrigger>
                                                                 <CollapsibleContent>
-                                                                    <SidebarMenuSub>
+                                                                    <SidebarMenuSub className="pl-4">
                                                                         {subSubItem.subSubItems?.map((deepSubItem, deepSubIndex) => (
                                                                             <SidebarMenuSubItem key={deepSubIndex}>
                                                                                 <SidebarMenuSubButton asChild isActive={pathname.startsWith(deepSubItem.href)}>
