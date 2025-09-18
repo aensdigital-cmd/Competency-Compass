@@ -8,6 +8,7 @@ import {
   LayoutDashboard,
   Leaf,
   Users,
+  Wand2,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -25,6 +26,7 @@ const navItems = [
   { href: '/employees', icon: Users, label: 'Employees' },
   { href: '/competencies', icon: BookCopy, label: 'Competencies' },
   { href: '/reports', icon: AreaChart, label: 'Reports' },
+  { href: '/ai-suggestions', icon: Wand2, label: 'AI Suggestions' },
 ];
 
 export default function SidebarNav() {
