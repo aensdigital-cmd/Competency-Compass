@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
   Table,
   TableBody,
@@ -51,13 +51,41 @@ import {
 
 
 export function CompetencyListTable({ initialData }: { initialData: CompetencySetting[] }) {
-  const [data, setData] = useState<CompetencySetting[]>(initialData);
+  const [data, setData] = useState<CompetencySetting[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [selectedRows, setSelectedRows] = useState<Set<string>>(new Set());
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const { toast } = useToast();
+
+  useEffect(() => {
+    try {
+      const storedData = localStorage.getItem('competencySettings');
+      if (storedData) {
+        setData(JSON.parse(storedData));
+      } else {
+        setData(initialData);
+      }
+    } catch (error) {
+      console.error("Failed to parse competency settings from localStorage", error);
+      setData(initialData);
+    }
+  }, [initialData]);
+
+  const updateAndStoreData = (newData: CompetencySetting[]) => {
+    setData(newData);
+    try {
+      localStorage.setItem('competencySettings', JSON.stringify(newData));
+    } catch (error) {
+      console.error("Failed to save competency settings to localStorage", error);
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Could not save changes.'
+      });
+    }
+  };
   
   const filteredData = useMemo(() => {
     return data.filter((item) => {
@@ -95,7 +123,7 @@ export function CompetencyListTable({ initialData }: { initialData: CompetencySe
       id: `comp-${Date.now()}`,
       ...newItem,
     };
-    setData([...data, newCompetency]);
+    updateAndStoreData([...data, newCompetency]);
     setIsAddDialogOpen(false);
     toast({
         title: 'Success',
@@ -104,7 +132,8 @@ export function CompetencyListTable({ initialData }: { initialData: CompetencySe
   };
 
   const handleDelete = () => {
-    setData(data.filter((item) => !selectedRows.has(item.id)));
+    const newData = data.filter((item) => !selectedRows.has(item.id));
+    updateAndStoreData(newData);
     setSelectedRows(new Set());
     setIsDeleteDialogOpen(false);
     toast({
