@@ -35,25 +35,30 @@ const navItems = [
     icon: BookCopy, 
     label: 'Competency',
     subItems: [
-        {
-            label: 'Competency',
-            subSubItems: [
-                { href: '/competencies', label: 'Competency List'},
-                { href: '/competencies', label: 'Competency Category'},
-                { href: '/competencies', label: 'Competency Model'},
-            ]
-        },
-        {
-            label: 'Job Competency',
-            subSubItems: [
-                { href: '/competencies', label: 'Job Title'},
-                { href: '/competencies', label: 'Job Role'},
-                { href: '/competencies', label: 'Job Family'},
-            ]
-        },
-        { href: '/competencies', label: 'Parameter' },
-        { href: '/competencies', label: 'Position' },
-        { href: '/competencies', label: 'Settings' },
+      { href: '/competencies', label: 'Competency List' },
+      { 
+        label: 'Settings',
+        isSubMenu: true,
+        subSubItems: [
+          {
+              label: 'Competency',
+              subSubItems: [
+                  { href: '/competencies', label: 'Competency Category'},
+                  { href: '/competencies', label: 'Competency Model'},
+              ]
+          },
+          {
+              label: 'Job Competency',
+              subSubItems: [
+                  { href: '/competencies', label: 'Job Title'},
+                  { href: '/competencies', label: 'Job Role'},
+                  { href: '/competencies', label: 'Job Family'},
+              ]
+          },
+          { href: '/competencies', label: 'Parameter' },
+          { href: '/competencies', label: 'Position' },
+        ]
+      },
     ]
   },
   { href: '/reports', icon: AreaChart, label: 'Reports' },
@@ -107,11 +112,33 @@ export default function SidebarNav() {
                                             <CollapsibleContent>
                                                 <SidebarMenuSub>
                                                     {subItem.subSubItems?.map((subSubItem, subSubIndex) => (
-                                                        <SidebarMenuSubItem key={subSubIndex}>
-                                                            <SidebarMenuSubButton asChild isActive={pathname.startsWith(subSubItem.href)}>
-                                                                <Link href={subSubItem.href}>{subSubItem.label}</Link>
-                                                            </SidebarMenuSubButton>
-                                                        </SidebarMenuSubItem>
+                                                         'subSubItems' in subSubItem ? (
+                                                            <Collapsible key={subSubIndex}>
+                                                                <CollapsibleTrigger className="w-full">
+                                                                    <SidebarMenuSubButton className="justify-between w-full">
+                                                                        <span>{subSubItem.label}</span>
+                                                                        <ChevronRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-90" />
+                                                                    </SidebarMenuSubButton>
+                                                                </CollapsibleTrigger>
+                                                                <CollapsibleContent>
+                                                                    <SidebarMenuSub>
+                                                                        {subSubItem.subSubItems?.map((deepSubItem, deepSubIndex) => (
+                                                                            <SidebarMenuSubItem key={deepSubIndex}>
+                                                                                <SidebarMenuSubButton asChild isActive={pathname.startsWith(deepSubItem.href)}>
+                                                                                    <Link href={deepSubItem.href}>{deepSubItem.label}</Link>
+                                                                                </SidebarMenuSubButton>
+                                                                            </SidebarMenuSubItem>
+                                                                        ))}
+                                                                    </SidebarMenuSub>
+                                                                </CollapsibleContent>
+                                                            </Collapsible>
+                                                        ) : (
+                                                            <SidebarMenuSubItem key={subSubIndex}>
+                                                                <SidebarMenuSubButton asChild isActive={pathname.startsWith(subSubItem.href)}>
+                                                                    <Link href={subSubItem.href}>{subSubItem.label}</Link>
+                                                                </SidebarMenuSubButton>
+                                                            </SidebarMenuSubItem>
+                                                        )
                                                     ))}
                                                 </SidebarMenuSub>
                                             </CollapsibleContent>
