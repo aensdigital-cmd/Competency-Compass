@@ -289,7 +289,11 @@ export default function CompetencyList() {
                  <>
                     <DialogHeader>
                         <DialogTitle>{selectedCompetency.name} {selectedCompetency.code && `(${selectedCompetency.code})`}</DialogTitle>
-                        <DialogDescription><Badge variant="outline">{selectedCompetency.category}</Badge></DialogDescription>
+                        <DialogDescription asChild>
+                           <div className="pt-1">
+                             <Badge variant="outline">{selectedCompetency.category}</Badge>
+                           </div>
+                        </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-4">
                         <div>
