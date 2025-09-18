@@ -94,7 +94,27 @@ export const employeeCompetencies: Record<string, EmployeeCompetency[]> = {
 
 
 export const competencySettingsData: CompetencySetting[] = [
-    { id: '1', code: 'ETC', competencyName: 'Ethics', type: 'Personal Characteristic / Behaviour', description: '-', active: true, behaviours: [] },
+    { 
+      id: '1', 
+      code: 'ETC', 
+      competencyName: 'Ethics', 
+      type: 'Personal Characteristic / Behaviour', 
+      description: '-', 
+      active: true, 
+      behaviours: [
+        {
+          id: 'b-1',
+          name: 'Integrity',
+          ratingScale: [
+            { level: 1, description: 'Demonstrates basic understanding of ethical principles.' },
+            { level: 2, description: 'Consistently acts with honesty and transparency in daily tasks.' },
+            { level: 3, description: 'Identifies and addresses ethical issues within the team.' },
+            { level: 4, description: 'Promotes a culture of integrity and holds others accountable.' },
+            { level: 5, description: 'Acts as a role model for ethical behaviour across the organization.' },
+          ]
+        }
+      ] 
+    },
     { id: '2', code: 'MIN', competencyName: 'Mining Industry Knowledge', type: 'Knowledge', description: '-', active: true, behaviours: [] },
     { id: '3', code: 'CC3', competencyName: 'Collaboration', type: 'Skill', description: '-', active: true, behaviours: [] },
     { id: '4', code: 'HSE', competencyName: 'Health and Safety Management', type: 'Skill', description: '-', active: true, behaviours: [] },
