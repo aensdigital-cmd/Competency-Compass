@@ -74,10 +74,10 @@ export default function EmployeeCompetencies({
                     <Progress value={progressPercentage} className="h-2"/>
                   </TableCell>
                   <TableCell>
-                    <Badge variant={getBadgeVariant(currentLevel)}>{currentLevel}</Badge>
+                    <Badge variant={getBadgeVariant(currentLevel)}>{skillLevelValues[currentLevel]}</Badge>
                   </TableCell>
                   <TableCell>
-                    <Badge variant="outline">{targetLevel}</Badge>
+                    <Badge variant="outline">{skillLevelValues[targetLevel]}</Badge>
                   </TableCell>
                 </TableRow>
               );
