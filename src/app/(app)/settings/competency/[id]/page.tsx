@@ -32,6 +32,7 @@ import type { CompetencySetting } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { ArrowLeft, Edit, Trash2 } from 'lucide-react';
 import { PageHeader } from '@/components/shared/page-header';
+import { competencySettingsData } from '@/lib/placeholder-data';
 
 export default function CompetencyDetailPage() {
   const [competency, setCompetency] = useState<CompetencySetting | null>(null);
@@ -46,19 +47,20 @@ export default function CompetencyDetailPage() {
     if (id) {
       try {
         const storedData = localStorage.getItem('competencySettings');
+        let allCompetencies: CompetencySetting[] = competencySettingsData;
         if (storedData) {
-          const allCompetencies: CompetencySetting[] = JSON.parse(storedData);
-          const currentCompetency = allCompetencies.find((c) => c.id === id);
-          if (currentCompetency) {
-            setCompetency(currentCompetency);
-          } else {
-            notFound();
-          }
+          allCompetencies = JSON.parse(storedData);
+        }
+        
+        const currentCompetency = allCompetencies.find((c) => c.id === id);
+        if (currentCompetency) {
+          setCompetency(currentCompetency);
         } else {
-            notFound();
+          // If not found after checking storage and placeholder, then it's a real 404
+          notFound();
         }
       } catch (error) {
-        console.error("Failed to load competency from localStorage", error);
+        console.error("Failed to load competency", error);
         notFound();
       }
     }
@@ -81,19 +83,24 @@ export default function CompetencyDetailPage() {
     if (!competency) return;
     try {
         const storedData = localStorage.getItem('competencySettings');
+        let allCompetencies: CompetencySetting[] = [];
         if (storedData) {
-            let allCompetencies: CompetencySetting[] = JSON.parse(storedData);
-            const updatedCompetencies = allCompetencies.map(c => 
-                c.id === competency.id ? { ...c, ...updatedData } : c
-            );
-            updateAndStoreData(updatedCompetencies);
-            setCompetency({ ...competency, ...updatedData });
-            setIsEditDialogOpen(false);
-            toast({
-                title: 'Success',
-                description: 'Competency updated successfully.'
-            });
+            allCompetencies = JSON.parse(storedData);
+        } else {
+            allCompetencies = competencySettingsData;
         }
+
+        const updatedCompetencies = allCompetencies.map(c => 
+            c.id === competency.id ? { ...c, ...updatedData } : c
+        );
+        updateAndStoreData(updatedCompetencies);
+        setCompetency({ ...competency, ...updatedData });
+        setIsEditDialogOpen(false);
+        toast({
+            title: 'Success',
+            description: 'Competency updated successfully.'
+        });
+        
     } catch (error) {
         toast({
             variant: 'destructive',
@@ -107,17 +114,21 @@ export default function CompetencyDetailPage() {
     if (!competency) return;
     try {
         const storedData = localStorage.getItem('competencySettings');
+        let allCompetencies: CompetencySetting[] = [];
         if (storedData) {
-            let allCompetencies: CompetencySetting[] = JSON.parse(storedData);
-            const updatedCompetencies = allCompetencies.filter(c => c.id !== competency.id);
-            updateAndStoreData(updatedCompetencies);
-            setIsDeleteDialogOpen(false);
-            toast({
-                title: 'Success',
-                description: 'Competency deleted successfully.'
-            });
-            router.push('/settings/competency');
+            allCompetencies = JSON.parse(storedData);
+        } else {
+            allCompetencies = competencySettingsData;
         }
+
+        const updatedCompetencies = allCompetencies.filter(c => c.id !== competency.id);
+        updateAndStoreData(updatedCompetencies);
+        setIsDeleteDialogOpen(false);
+        toast({
+            title: 'Success',
+            description: 'Competency deleted successfully.'
+        });
+        router.push('/settings/competency');
     } catch (error) {
          toast({
             variant: 'destructive',
