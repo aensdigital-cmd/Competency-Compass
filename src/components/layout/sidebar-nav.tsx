@@ -89,16 +89,16 @@ export default function SidebarNav() {
               {'isMenu' in item ? (
                  <Collapsible>
                     <CollapsibleTrigger asChild>
-                         <SidebarMenuButton className='justify-between w-full group'>
-                            <div className='flex items-center gap-2'>
-                                <item.icon />
-                                <span>{item.label}</span>
-                            </div>
-                            <ChevronRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-90" />
+                        <SidebarMenuButton className='justify-between w-full group'>
+                           <div className="flex items-center gap-2">
+                             <item.icon />
+                             <span>{item.label}</span>
+                           </div>
+                           <ChevronRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-90" />
                         </SidebarMenuButton>
                     </CollapsibleTrigger>
                     <CollapsibleContent>
-                        <SidebarMenuSub className="pl-4">
+                        <SidebarMenuSub className="mx-3.5 mt-1 border-l border-sidebar-border pl-3">
                              {item.subItems?.map((subItem, subIndex) => (
                                 <SidebarMenuSubItem key={subIndex}>
                                     {'subSubItems' in subItem ? (
@@ -128,7 +128,7 @@ export default function SidebarNav() {
                                                                     <SidebarMenuSub className="pl-4">
                                                                         {subSubItem.subSubItems?.map((deepSubItem, deepSubIndex) => (
                                                                             <SidebarMenuSubItem key={deepSubIndex}>
-                                                                                <SidebarMenuSubButton asChild isActive={pathname.startsWith(deepSubItem.href)}>
+                                                                                <SidebarMenuSubButton asChild isActive={pathname.startsWith(deepSubItem.href)} href={deepSubItem.href}>
                                                                                     <Link href={deepSubItem.href}>{deepSubItem.label}</Link>
                                                                                 </SidebarMenuSubButton>
                                                                             </SidebarMenuSubItem>
@@ -138,7 +138,7 @@ export default function SidebarNav() {
                                                             </Collapsible>
                                                         ) : (
                                                             <SidebarMenuSubItem key={subSubIndex}>
-                                                                <SidebarMenuSubButton asChild isActive={pathname.startsWith(subSubItem.href)}>
+                                                                <SidebarMenuSubButton asChild isActive={pathname.startsWith(subSubItem.href)} href={subSubItem.href}>
                                                                     <Link href={subSubItem.href}>{subSubItem.label}</Link>
                                                                 </SidebarMenuSubButton>
                                                             </SidebarMenuSubItem>
@@ -148,7 +148,7 @@ export default function SidebarNav() {
                                             </CollapsibleContent>
                                         </Collapsible>
                                     ) : (
-                                        <SidebarMenuSubButton asChild isActive={pathname.startsWith(subItem.href)}>
+                                        <SidebarMenuSubButton asChild isActive={pathname.startsWith(subItem.href)} href={subItem.href}>
                                             <Link href={subItem.href}>{subItem.label}</Link>
                                         </SidebarMenuSubButton>
                                     )}
@@ -161,6 +161,7 @@ export default function SidebarNav() {
                 <SidebarMenuButton
                     asChild
                     isActive={pathname.startsWith(item.href)}
+                    href={item.href}
                 >
                     <Link href={item.href}>
                       <item.icon />
