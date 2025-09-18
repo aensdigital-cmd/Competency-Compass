@@ -33,6 +33,8 @@ import { useToast } from '@/hooks/use-toast';
 import { ArrowLeft, Edit, Trash2 } from 'lucide-react';
 import { PageHeader } from '@/components/shared/page-header';
 import { competencySettingsData } from '@/lib/placeholder-data';
+import { Separator } from '@/components/ui/separator';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 export default function CompetencyDetailPage() {
   const [competency, setCompetency] = useState<CompetencySetting | null>(null);
@@ -57,7 +59,12 @@ export default function CompetencyDetailPage() {
           setCompetency(currentCompetency);
         } else {
           // If not found after checking storage and placeholder, then it's a real 404
-          notFound();
+          const initialCompetency = competencySettingsData.find(c => c.id === id);
+          if (initialCompetency) {
+            setCompetency(initialCompetency);
+          } else {
+            notFound();
+          }
         }
       } catch (error) {
         console.error("Failed to load competency", error);
@@ -166,7 +173,7 @@ export default function CompetencyDetailPage() {
             </div>
           </div>
         </CardHeader>
-        <CardContent>
+        <CardContent className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
                 <div className="flex flex-col">
                     <span className="text-sm font-medium text-muted-foreground">Code</span>
@@ -193,6 +200,37 @@ export default function CompetencyDetailPage() {
                     <p>{competency.description}</p>
                 </div>
             </div>
+            {competency.behaviours && competency.behaviours.length > 0 && (
+                <div>
+                    <Separator className="my-6" />
+                    <h3 className="text-lg font-semibold mb-4">Behaviour</h3>
+                    <div className="space-y-6">
+                        {competency.behaviours.map((behaviour) => (
+                            <div key={behaviour.id}>
+                                <h4 className="font-semibold text-base mb-2">{behaviour.name}</h4>
+                                <div className="border rounded-md">
+                                    <Table>
+                                        <TableHeader>
+                                            <TableRow>
+                                                <TableHead className="w-[150px]">Rating Scale</TableHead>
+                                                <TableHead>Description</TableHead>
+                                            </TableRow>
+                                        </TableHeader>
+                                        <TableBody>
+                                            {behaviour.ratingScale.map((rating) => (
+                                                <TableRow key={rating.level}>
+                                                    <TableCell className="font-medium">{rating.level}</TableCell>
+                                                    <TableCell>{rating.description || '-'}</TableCell>
+                                                </TableRow>
+                                            ))}
+                                        </TableBody>
+                                    </Table>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
         </CardContent>
       </Card>
       
