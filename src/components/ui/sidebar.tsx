@@ -242,7 +242,7 @@ const Sidebar = React.forwardRef<
     return (
       <div
         ref={ref}
-        className={cn("group peer hidden md:block text-sidebar-foreground", className)}
+        className={cn("group peer md:block hidden text-sidebar-foreground", className)}
         data-state={state}
         data-collapsible={state === "collapsed" ? collapsible : ""}
         data-variant={variant}
@@ -596,29 +596,28 @@ const SidebarMenuButton = React.forwardRef<
     )
     
     if (asChild) {
-      if (typeof props.children === 'object' && props.children !== null && 'props' in props.children) {
-          const childProps = (props.children as React.ReactElement).props;
-          const newProps = {
-            ...childProps,
-            className: cn(finalClassName, childProps.className),
+        const child = React.Children.only(props.children);
+        const newProps = {
+            ...props,
+            className: cn(finalClassName, (child as React.ReactElement).props.className),
             ref: ref
-          };
-          const slot = <Slot {...newProps} />;
-          if (tooltip) {
+        };
+        const slot = React.cloneElement(child as React.ReactElement, newProps);
+
+        if (tooltip) {
             return (
-              <Tooltip>
-                <TooltipTrigger asChild>{slot}</TooltipTrigger>
-                <TooltipContent
-                  side="right"
-                  align="center"
-                  hidden={state !== "collapsed" || isMobile}
-                  {...(typeof tooltip === "string" ? { children: tooltip } : tooltip)}
-                />
-              </Tooltip>
+                <Tooltip>
+                    <TooltipTrigger asChild>{slot}</TooltipTrigger>
+                    <TooltipContent
+                        side="right"
+                        align="center"
+                        hidden={state !== "collapsed" || isMobile}
+                        {...(typeof tooltip === "string" ? { children: tooltip } : tooltip)}
+                    />
+                </Tooltip>
             );
-          }
-          return slot;
-      }
+        }
+        return slot;
     }
     
     if (!tooltip) {
