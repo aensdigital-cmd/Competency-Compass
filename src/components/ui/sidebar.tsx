@@ -201,11 +201,24 @@ const Sidebar = React.forwardRef<
         </div>
       )
     }
-    
-    if (!isMounted) {
-        return null;
-    }
 
+    if (!isMounted) {
+      return (
+        <div
+          ref={ref}
+          className={cn("group peer hidden text-sidebar-foreground", className)}
+          {...props}
+        >
+          <div
+            data-sidebar="sidebar"
+            className="flex h-full w-full flex-col bg-sidebar"
+          >
+            {children}
+          </div>
+        </div>
+      )
+    }
+    
     if (isMobile) {
       return (
         <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
@@ -229,7 +242,7 @@ const Sidebar = React.forwardRef<
     return (
       <div
         ref={ref}
-        className="group peer hidden md:block text-sidebar-foreground"
+        className={cn("group peer hidden md:block text-sidebar-foreground", className)}
         data-state={state}
         data-collapsible={state === "collapsed" ? collapsible : ""}
         data-variant={variant}
@@ -255,8 +268,7 @@ const Sidebar = React.forwardRef<
             // Adjust the padding for floating and inset variants.
             variant === "floating" || variant === "inset"
               ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)_+_theme(spacing.4)_+2px)]"
-              : "group-data-[collapsible=icon]:w-[--sidebar-width-icon] group-data-[side=left]:border-r group-data-[side=right]:border-l",
-            className
+              : "group-data-[collapsible=icon]:w-[--sidebar-width-icon] group-data-[side=left]:border-r group-data-[side=right]:border-l"
           )}
           {...props}
         >
@@ -582,18 +594,31 @@ const SidebarMenuButton = React.forwardRef<
         {...props}
       />
     )
-
+    
     if (asChild) {
-      return (
-        <Slot
-          ref={ref}
-          data-sidebar="menu-button"
-          data-size={size}
-          data-active={isActive}
-          className={finalClassName}
-          {...props}
-        />
-      );
+      if (typeof props.children === 'object' && props.children !== null && 'props' in props.children) {
+          const childProps = (props.children as React.ReactElement).props;
+          const newProps = {
+            ...childProps,
+            className: cn(finalClassName, childProps.className),
+            ref: ref
+          };
+          const slot = <Slot {...newProps} />;
+          if (tooltip) {
+            return (
+              <Tooltip>
+                <TooltipTrigger asChild>{slot}</TooltipTrigger>
+                <TooltipContent
+                  side="right"
+                  align="center"
+                  hidden={state !== "collapsed" || isMobile}
+                  {...(typeof tooltip === "string" ? { children: tooltip } : tooltip)}
+                />
+              </Tooltip>
+            );
+          }
+          return slot;
+      }
     }
     
     if (!tooltip) {

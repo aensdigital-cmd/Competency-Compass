@@ -103,8 +103,8 @@ export default function SidebarNav() {
                                 <SidebarMenuSubItem key={subIndex}>
                                     {'subSubItems' in subItem ? (
                                         <Collapsible>
-                                            <CollapsibleTrigger className="w-full group">
-                                                <SidebarMenuSubButton className="justify-between w-full">
+                                            <CollapsibleTrigger asChild>
+                                                <SidebarMenuSubButton className="justify-between w-full group">
                                                     <span>{subItem.label}</span>
                                                     <ChevronRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-90" />
                                                 </SidebarMenuSubButton>
@@ -114,8 +114,8 @@ export default function SidebarNav() {
                                                     {subItem.subSubItems?.map((subSubItem, subSubIndex) => (
                                                          'subSubItems' in subSubItem ? (
                                                             <Collapsible key={subSubIndex}>
-                                                                <CollapsibleTrigger className="w-full group">
-                                                                    <SidebarMenuSubButton className="justify-between w-full">
+                                                                <CollapsibleTrigger asChild>
+                                                                    <SidebarMenuSubButton className="justify-between w-full group">
                                                                         <span>{subSubItem.label}</span>
                                                                         <ChevronRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-90" />
                                                                     </SidebarMenuSubButton>
