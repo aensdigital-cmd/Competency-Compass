@@ -18,11 +18,11 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { employees as initialEmployees } from '@/lib/placeholder-data';
-import { MoreHorizontal, Search } from 'lucide-react';
+import { employees as initialEmployees, competencies as allCompetencies, employeeCompetencies as initialEmployeeCompetencies } from '@/lib/placeholder-data';
+import { MoreHorizontal, Search, PlusCircle, X } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { useState, useMemo } from 'react';
-import type { Employee } from '@/lib/types';
+import { useState, useMemo, useEffect } from 'react';
+import type { Employee, EmployeeCompetency, Competency, SkillLevel } from '@/lib/types';
 import {
   Dialog,
   DialogContent,
@@ -44,16 +44,29 @@ import {
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { skillLevelValues } from '@/lib/types';
 
 export default function EmployeeTable() {
   const [employees, setEmployees] = useState<Employee[]>(initialEmployees);
+  const [employeeCompetencies, setEmployeeCompetencies] = useState<Record<string, EmployeeCompetency[]>>(initialEmployeeCompetencies);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
-  const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(
-    null
-  );
+  const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(null);
+  const [selectedEmployeeCompetencies, setSelectedEmployeeCompetencies] = useState<EmployeeCompetency[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const { toast } = useToast();
+
+  const [competencies, setCompetencies] = useState<Competency[]>([]);
+
+  useEffect(() => {
+    const storedCompetencies = localStorage.getItem('competencies');
+    if (storedCompetencies) {
+      setCompetencies(JSON.parse(storedCompetencies));
+    } else {
+      setCompetencies(allCompetencies);
+    }
+  }, []);
 
   const filteredEmployees = useMemo(() => {
     const lowercasedQuery = searchQuery.toLowerCase();
@@ -70,6 +83,7 @@ export default function EmployeeTable() {
 
   const handleEditClick = (employee: Employee) => {
     setSelectedEmployee({ ...employee });
+    setSelectedEmployeeCompetencies(employeeCompetencies[employee.id] || []);
     setIsEditDialogOpen(true);
   };
 
@@ -83,6 +97,10 @@ export default function EmployeeTable() {
     setEmployees(
       employees.map((e) => (e.id === selectedEmployee.id ? selectedEmployee : e))
     );
+    setEmployeeCompetencies({
+      ...employeeCompetencies,
+      [selectedEmployee.id]: selectedEmployeeCompetencies,
+    });
     setIsEditDialogOpen(false);
     setSelectedEmployee(null);
     toast({
@@ -94,6 +112,9 @@ export default function EmployeeTable() {
   const handleDeleteConfirm = () => {
     if (!selectedEmployee) return;
     setEmployees(employees.filter((e) => e.id !== selectedEmployee.id));
+    const newEmployeeCompetencies = { ...employeeCompetencies };
+    delete newEmployeeCompetencies[selectedEmployee.id];
+    setEmployeeCompetencies(newEmployeeCompetencies);
     setIsDeleteDialogOpen(false);
     setSelectedEmployee(null);
      toast({
@@ -106,6 +127,46 @@ export default function EmployeeTable() {
     if (selectedEmployee) {
       setSelectedEmployee({ ...selectedEmployee, [field]: value });
     }
+  };
+
+  const handleAddCompetency = () => {
+    const unassignedCompetencies = competencies.filter(c => !selectedEmployeeCompetencies.some(ec => ec.competency.id === c.id));
+    if (unassignedCompetencies.length > 0) {
+      setSelectedEmployeeCompetencies([
+        ...selectedEmployeeCompetencies,
+        {
+          competency: unassignedCompetencies[0],
+          currentLevel: 'Novice',
+          targetLevel: 'Novice',
+          assessments: []
+        }
+      ]);
+    } else {
+      toast({
+        variant: 'destructive',
+        title: 'No more competencies',
+        description: 'All available competencies have been assigned.',
+      });
+    }
+  };
+
+  const handleRemoveCompetency = (index: number) => {
+    setSelectedEmployeeCompetencies(selectedEmployeeCompetencies.filter((_, i) => i !== index));
+  }
+
+  const handleCompetencyChange = (index: number, competencyId: string) => {
+    const newCompetencies = [...selectedEmployeeCompetencies];
+    const newCompetency = competencies.find(c => c.id === competencyId);
+    if (newCompetency) {
+      newCompetencies[index].competency = newCompetency;
+      setSelectedEmployeeCompetencies(newCompetencies);
+    }
+  };
+  
+  const handleLevelChange = (index: number, levelType: 'currentLevel' | 'targetLevel', value: SkillLevel) => {
+    const newCompetencies = [...selectedEmployeeCompetencies];
+    newCompetencies[index][levelType] = value;
+    setSelectedEmployeeCompetencies(newCompetencies);
   };
 
   return (
@@ -211,7 +272,7 @@ export default function EmployeeTable() {
           }
         }}
       >
-        <DialogContent>
+        <DialogContent className="sm:max-w-2xl">
           <DialogHeader>
             <DialogTitle>Edit Employee</DialogTitle>
             <DialogDescription>
@@ -219,7 +280,7 @@ export default function EmployeeTable() {
               done.
             </DialogDescription>
           </DialogHeader>
-          <div className="grid gap-4 py-4">
+          <div className="grid gap-4 py-4 max-h-[70vh] overflow-y-auto pr-4">
             <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="name" className="text-right">
                 Name
@@ -265,6 +326,55 @@ export default function EmployeeTable() {
                 className="col-span-3"
               />
             </div>
+            
+            <div className="col-span-4">
+              <h4 className="font-semibold mt-4 mb-2">Assigned Competencies</h4>
+              <div className="space-y-4">
+                {selectedEmployeeCompetencies.map((ec, index) => (
+                  <div key={index} className="grid grid-cols-1 md:grid-cols-[1fr_auto_auto_auto] gap-2 items-center p-2 border rounded-md">
+                    <Select value={ec.competency.id} onValueChange={(value) => handleCompetencyChange(index, value)}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select Competency" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {competencies
+                          .filter(c => 
+                            !selectedEmployeeCompetencies.some((sec, secIndex) => sec.competency.id === c.id && secIndex !== index) || c.id === ec.competency.id
+                          )
+                          .map(c => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
+                      </SelectContent>
+                    </Select>
+                    <Select value={ec.currentLevel} onValueChange={(value) => handleLevelChange(index, 'currentLevel', value as SkillLevel)}>
+                      <SelectTrigger className="w-[120px]">
+                         <SelectValue placeholder="Current" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {Object.keys(skillLevelValues).map(level => (
+                           <SelectItem key={level} value={level}>{level}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                     <Select value={ec.targetLevel} onValueChange={(value) => handleLevelChange(index, 'targetLevel', value as SkillLevel)}>
+                      <SelectTrigger className="w-[120px]">
+                         <SelectValue placeholder="Target" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {Object.keys(skillLevelValues).map(level => (
+                           <SelectItem key={level} value={level}>{level}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <Button variant="ghost" size="icon" onClick={() => handleRemoveCompetency(index)}>
+                      <X className="h-4 w-4"/>
+                    </Button>
+                  </div>
+                ))}
+              </div>
+              <Button variant="outline" size="sm" className="mt-4" onClick={handleAddCompetency}>
+                <PlusCircle />
+                Assign Competency
+              </Button>
+            </div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setIsEditDialogOpen(false)}>
@@ -292,3 +402,5 @@ export default function EmployeeTable() {
     </>
   );
 }
+
+    
