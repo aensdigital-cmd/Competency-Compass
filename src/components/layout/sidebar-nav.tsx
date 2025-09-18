@@ -35,7 +35,6 @@ const navItems = [
     icon: BookCopy, 
     label: 'Competency',
     subItems: [
-      { href: '/competencies', label: 'Competency List' },
       { 
         label: 'Settings',
         isSubMenu: true,
