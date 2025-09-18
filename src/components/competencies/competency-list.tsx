@@ -56,12 +56,15 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
+import { DefineCompetencyForm } from './define-competency-form';
+
 
 export default function CompetencyList() {
   const [competencies, setCompetencies] =
     useState<Competency[]>(initialCompetencies);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [selectedCompetency, setSelectedCompetency] =
     useState<Competency | null>(null);
   const { toast } = useToast();
@@ -102,6 +105,19 @@ export default function CompetencyList() {
     });
   };
 
+  const handleAddCompetency = (newCompetencyData: Omit<Competency, 'id'>) => {
+    const newCompetency: Competency = {
+      id: `c${competencies.length + 1}`,
+      ...newCompetencyData
+    };
+    setCompetencies([...competencies, newCompetency]);
+    setIsAddDialogOpen(false);
+    toast({
+      title: 'Success',
+      description: 'New competency has been defined.',
+    });
+  }
+
   const handleFieldChange = (
     field: keyof Omit<Competency, 'proficiencyScale'>,
     value: string
@@ -114,8 +130,12 @@ export default function CompetencyList() {
   return (
     <>
       <Card>
-        <CardHeader>
+        <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle>Competency Library</CardTitle>
+          <Button onClick={() => setIsAddDialogOpen(true)}>
+            <PlusCircle />
+            Define Competency
+          </Button>
         </CardHeader>
         <CardContent>
           <Accordion type="single" collapsible className="w-full">
@@ -180,6 +200,23 @@ export default function CompetencyList() {
           </Accordion>
         </CardContent>
       </Card>
+
+       {/* Add Dialog */}
+      <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+        <DialogContent className="sm:max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>Define New Competency</DialogTitle>
+            <DialogDescription>
+              Fill in the details for the new competency.
+            </DialogDescription>
+          </DialogHeader>
+          <DefineCompetencyForm 
+            onSave={handleAddCompetency} 
+            onCancel={() => setIsAddDialogOpen(false)} 
+          />
+        </DialogContent>
+      </Dialog>
+
 
       {/* Edit Dialog */}
       <Dialog
