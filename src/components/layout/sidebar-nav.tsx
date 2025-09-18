@@ -43,6 +43,7 @@ const navItems = [
           {
               label: 'Competency',
               subSubItems: [
+                  { href: '/competencies', label: 'Competency List'},
                   { href: '/competencies', label: 'Competency Category'},
                   { href: '/competencies', label: 'Competency Model'},
               ]
