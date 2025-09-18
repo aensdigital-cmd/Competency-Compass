@@ -51,6 +51,17 @@ export type EmployeeCompetency = {
   assessments: Assessment[];
 };
 
+export type BehaviourRating = {
+  level: number;
+  description: string;
+};
+
+export type Behaviour = {
+  id: string;
+  name: string;
+  ratingScale: BehaviourRating[];
+};
+
 export type CompetencySetting = {
   id: string;
   code: string;
@@ -58,4 +69,5 @@ export type CompetencySetting = {
   type: 'Personal Characteristic / Behaviour' | 'Knowledge' | 'Skill';
   description: string;
   active: boolean;
+  behaviours: Behaviour[];
 };

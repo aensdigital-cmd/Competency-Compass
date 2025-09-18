@@ -94,11 +94,11 @@ export const employeeCompetencies: Record<string, EmployeeCompetency[]> = {
 
 
 export const competencySettingsData: CompetencySetting[] = [
-    { id: '1', code: 'ETC', competencyName: 'Ethics', type: 'Personal Characteristic / Behaviour', description: '-', active: true },
-    { id: '2', code: 'MIN', competencyName: 'Mining Industry Knowledge', type: 'Knowledge', description: '-', active: true },
-    { id: '3', code: 'CC3', competencyName: 'Collaboration', type: 'Skill', description: '-', active: true },
-    { id: '4', code: 'HSE', competencyName: 'Health and Safety Management', type: 'Skill', description: '-', active: true },
-    { id: '5', code: 'KOL', competencyName: 'Kolaboratif (Collaboration)', type: 'Skill', description: '-', active: true },
-    { id: '6', code: 'AGL', competencyName: 'Adaptif (Agility)', type: 'Skill', description: '-', active: true },
-    { id: '7', code: 'LYL', competencyName: 'Loyal (Organizational Commitment)', type: 'Skill', description: '-', active: false },
+    { id: '1', code: 'ETC', competencyName: 'Ethics', type: 'Personal Characteristic / Behaviour', description: '-', active: true, behaviours: [] },
+    { id: '2', code: 'MIN', competencyName: 'Mining Industry Knowledge', type: 'Knowledge', description: '-', active: true, behaviours: [] },
+    { id: '3', code: 'CC3', competencyName: 'Collaboration', type: 'Skill', description: '-', active: true, behaviours: [] },
+    { id: '4', code: 'HSE', competencyName: 'Health and Safety Management', type: 'Skill', description: '-', active: true, behaviours: [] },
+    { id: '5', code: 'KOL', competencyName: 'Kolaboratif (Collaboration)', type: 'Skill', description: '-', active: true, behaviours: [] },
+    { id: '6', code: 'AGL', competencyName: 'Adaptif (Agility)', type: 'Skill', description: '-', active: true, behaviours: [] },
+    { id: '7', code: 'LYL', competencyName: 'Loyal (Organizational Commitment)', type: 'Skill', description: '-', active: false, behaviours: [] },
 ];
