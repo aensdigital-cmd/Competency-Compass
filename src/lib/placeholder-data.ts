@@ -1,4 +1,4 @@
-import type { Employee, Competency, EmployeeCompetency, SkillLevel } from '@/lib/types';
+import type { Employee, Competency, EmployeeCompetency, SkillLevel, CompetencySetting } from '@/lib/types';
 
 export const employees: Employee[] = [
   { id: '1', name: 'Alice Johnson', email: 'alice.j@example.com', role: 'Senior Software Engineer', department: 'Engineering', avatarUrl: 'https://picsum.photos/seed/1/100/100', manager: 'Bob Williams', hireDate: '2021-03-15' },
@@ -91,3 +91,14 @@ export const employeeCompetencies: Record<string, EmployeeCompetency[]> = {
       { competency: competencies[0], currentLevel: 'Beginner', targetLevel: 'Intermediate', assessments: [] },
   ]
 };
+
+
+export const competencySettingsData: CompetencySetting[] = [
+    { id: '1', code: 'ETC', competencyName: 'Ethics', type: 'Personal Characteristic / Behaviour', description: '-', active: true },
+    { id: '2', code: 'MIN', competencyName: 'Mining Industry Knowledge', type: 'Knowledge', description: '-', active: true },
+    { id: '3', code: 'CC3', competencyName: 'Collaboration', type: 'Skill', description: '-', active: true },
+    { id: '4', code: 'HSE', competencyName: 'Health and Safety Management', type: 'Skill', description: '-', active: true },
+    { id: '5', code: 'KOL', competencyName: 'Kolaboratif (Collaboration)', type: 'Skill', description: '-', active: true },
+    { id: '6', code: 'AGL', competencyName: 'Adaptif (Agility)', type: 'Skill', description: '-', active: true },
+    { id: '7', code: 'LYL', competencyName: 'Loyal (Organizational Commitment)', type: 'Skill', description: '-', active: false },
+];

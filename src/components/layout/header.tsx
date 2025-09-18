@@ -77,7 +77,7 @@ export default function Header() {
                         <DropdownMenuPortal>
                         <DropdownMenuSubContent>
                             <DropdownMenuItem asChild>
-                            <Link href="/competencies">Competency List</Link>
+                            <Link href="/settings/competency">Competency List</Link>
                             </DropdownMenuItem>
                             <DropdownMenuItem asChild>
                             <Link href="/competencies">Competency Category</Link>

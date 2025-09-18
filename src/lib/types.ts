@@ -50,3 +50,12 @@ export type EmployeeCompetency = {
   targetLevel: SkillLevel;
   assessments: Assessment[];
 };
+
+export type CompetencySetting = {
+  id: string;
+  code: string;
+  competencyName: string;
+  type: 'Personal Characteristic / Behaviour' | 'Knowledge' | 'Skill';
+  description: string;
+  active: boolean;
+};
