@@ -53,7 +53,7 @@ const navItems = [
         },
         { href: '/competencies', label: 'Parameter' },
         { href: '/competencies', label: 'Position' },
-        { href: '/competencies', label: 'Setting' },
+        { href: '/competencies', label: 'Settings' },
     ]
   },
   { href: '/reports', icon: AreaChart, label: 'Reports' },
