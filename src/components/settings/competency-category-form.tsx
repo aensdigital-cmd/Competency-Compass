@@ -183,70 +183,73 @@ export function CompetencyCategoryForm({ onSave, onCancel, category }: Competenc
 
   return (
     <>
-    <form onSubmit={handleSubmit} className="space-y-8 py-4">
-      <div className="grid grid-cols-1 md:grid-cols-[150px_1fr] items-center gap-4">
-        <Label htmlFor="code" className="text-right">
-          Code <span className="text-destructive">*</span>
-        </Label>
-        <Input
-          id="code"
-          value={code}
-          onChange={(e) => setCode(e.target.value)}
-          placeholder="Code"
-          required
-        />
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-[150px_1fr] items-center gap-4">
-        <Label htmlFor="categoryName" className="text-right">
-          Category Name <span className="text-destructive">*</span>
-        </Label>
-        <Input
-          id="categoryName"
-          value={categoryName}
-          onChange={(e) => setCategoryName(e.target.value)}
-          placeholder="Category Name"
-          required
-        />
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-[150px_1fr] items-center gap-4">
-        <Label htmlFor="status" className="text-right">
-          Status
-        </Label>
-        <div className="flex items-center gap-2">
-            <Switch id="status" checked={active} onCheckedChange={setActive} />
-            <span>Active</span>
-        </div>
-      </div>
-       <div className="grid grid-cols-1 md:grid-cols-[150px_1fr] items-start gap-4">
-        <Label htmlFor="description" className="text-right pt-2">
-          Description <span className="text-destructive">*</span>
-        </Label>
-        <Textarea
-          id="description"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          placeholder="Description"
-          rows={4}
-          required
-        />
+    <form onSubmit={handleSubmit} className="space-y-6 py-4">
+      <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                  <Label htmlFor="code">
+                  Code <span className="text-destructive">*</span>
+                  </Label>
+                  <Input
+                  id="code"
+                  value={code}
+                  onChange={(e) => setCode(e.target.value)}
+                  placeholder="Code"
+                  required
+                  />
+              </div>
+              <div className="space-y-2">
+                  <Label htmlFor="categoryName">
+                  Category Name <span className="text-destructive">*</span>
+                  </Label>
+                  <Input
+                  id="categoryName"
+                  value={categoryName}
+                  onChange={(e) => setCategoryName(e.target.value)}
+                  placeholder="Category Name"
+                  required
+                  />
+              </div>
+          </div>
+          <div className="space-y-2">
+              <Label htmlFor="description">
+              Description <span className="text-destructive">*</span>
+              </Label>
+              <Textarea
+              id="description"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              placeholder="Description"
+              rows={3}
+              required
+              />
+          </div>
+          <div className="flex items-center space-x-2">
+              <Switch id="status" checked={active} onCheckedChange={setActive} />
+              <Label htmlFor="status">Active</Label>
+          </div>
       </div>
 
+
       <div className="space-y-4">
-        <h3 className="text-lg font-medium">Competency List</h3>
-        <div className="flex items-center gap-2">
-            <Button 
-                type="button" 
-                variant="destructive"
-                onClick={handleDeleteCompetencies}
-                disabled={selectedCompetencies.size === 0}
-            >
-                <Trash2 className="mr-2 h-4 w-4" /> Delete
-            </Button>
-            <Button type="button" onClick={() => setIsAddCompetencyDialogOpen(true)}>
-                <Plus className="mr-2 h-4 w-4" /> Add
-            </Button>
+        <div className="flex justify-between items-center">
+            <h3 className="text-lg font-medium">Competency List</h3>
+            <div className="flex items-center gap-2">
+                <Button 
+                    type="button" 
+                    variant="destructive"
+                    size="sm"
+                    onClick={handleDeleteCompetencies}
+                    disabled={selectedCompetencies.size === 0}
+                >
+                    <Trash2 className="mr-2 h-4 w-4" /> Delete
+                </Button>
+                <Button type="button" size="sm" onClick={() => setIsAddCompetencyDialogOpen(true)}>
+                    <Plus className="mr-2 h-4 w-4" /> Add
+                </Button>
+            </div>
         </div>
-        <div className="rounded-md border">
+        <div className="rounded-md border max-h-64 overflow-y-auto">
             <Table>
                 <TableHeader>
                     <TableRow>
@@ -285,7 +288,10 @@ export function CompetencyCategoryForm({ onSave, onCancel, category }: Competenc
         </div>
       </div>
 
-      <div className="flex justify-end pt-4">
+      <div className="flex justify-end gap-2 pt-4 border-t">
+        <Button type="button" variant="outline" onClick={onCancel}>
+          Cancel
+        </Button>
         <Button type="submit">Save</Button>
       </div>
     </form>
