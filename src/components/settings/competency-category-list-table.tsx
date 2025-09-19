@@ -33,12 +33,22 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from '@/components/ui/dialog';
+import { CompetencyCategoryForm } from './competency-category-form';
+
 
 export function CompetencyCategoryListTable({ initialData }: { initialData: CompetencyCategory[] }) {
   const [data, setData] = useState<CompetencyCategory[]>(initialData);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedRows, setSelectedRows] = useState<Set<string>>(new Set());
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -96,6 +106,19 @@ export function CompetencyCategoryListTable({ initialData }: { initialData: Comp
     });
   };
 
+  const handleAddCategory = (newCategoryData: Omit<CompetencyCategory, 'id'>) => {
+    const newCategory: CompetencyCategory = {
+      id: `cat-${Date.now()}`,
+      ...newCategoryData
+    };
+    updateAndStoreData([...data, newCategory]);
+    setIsAddDialogOpen(false);
+    toast({
+      title: 'Success',
+      description: 'New competency category added successfully.',
+    });
+  };
+
   return (
     <>
       <Card>
@@ -125,7 +148,7 @@ export function CompetencyCategoryListTable({ initialData }: { initialData: Comp
                 <Trash2 className="mr-2 h-4 w-4" />
                 Delete
               </Button>
-              <Button>
+              <Button onClick={() => setIsAddDialogOpen(true)}>
                 <Plus className="mr-2 h-4 w-4" />
                 Add
               </Button>
@@ -180,6 +203,18 @@ export function CompetencyCategoryListTable({ initialData }: { initialData: Comp
           </div>
         </CardContent>
       </Card>
+
+      <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Competency Category - Add</DialogTitle>
+          </DialogHeader>
+          <CompetencyCategoryForm 
+            onSave={handleAddCategory}
+            onCancel={() => setIsAddDialogOpen(false)}
+          />
+        </DialogContent>
+      </Dialog>
 
       <AlertDialog
         open={isDeleteDialogOpen}
