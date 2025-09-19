@@ -164,7 +164,7 @@ export function JobTitleListTable({ initialData }: { initialData: JobTitle[] }) 
           <div className="rounded-md border">
             <Table>
               <TableHeader>
-                <TableRow>
+                <TableRow className="bg-muted/50 hover:bg-muted/50">
                    <TableHead className="w-[50px]">
                     <Checkbox
                       checked={
@@ -181,7 +181,7 @@ export function JobTitleListTable({ initialData }: { initialData: JobTitle[] }) 
               </TableHeader>
               <TableBody>
                 {filteredData.length > 0 ? (
-                  filteredData.map((item, index) => (
+                  filteredData.map((item) => (
                     <TableRow key={item.id}>
                        <TableCell>
                         <Checkbox
