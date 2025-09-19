@@ -56,7 +56,7 @@ import * as XLSX from 'xlsx';
 import { Label } from '../ui/label';
 
 export function CompetencyListTable({ initialData }: { initialData: CompetencySetting[] }) {
-  const [data, setData] = useState<CompetencySetting[]>([]);
+  const [data, setData] = useState<CompetencySetting[]>(initialData);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [selectedRows, setSelectedRows] = useState<Set<string>>(new Set());
@@ -67,19 +67,9 @@ export function CompetencyListTable({ initialData }: { initialData: CompetencySe
   const router = useRouter();
 
   useEffect(() => {
-    try {
-      const storedData = localStorage.getItem('competencySettings');
-      if (storedData) {
-        setData(JSON.parse(storedData));
-      } else {
-        setData(initialData);
-        // Also set initial data to localStorage
-        localStorage.setItem('competencySettings', JSON.stringify(initialData));
-      }
-    } catch (error) {
-      console.error("Failed to parse competency settings from localStorage", error);
-      setData(initialData);
-    }
+    // When initialData from props changes, update the state.
+    // This handles the initial client-side load from the parent page.
+    setData(initialData);
   }, [initialData]);
 
   const updateAndStoreData = (newData: CompetencySetting[]) => {
@@ -352,6 +342,7 @@ export function CompetencyListTable({ initialData }: { initialData: CompetencySe
                         selectedRows.size > 0 && selectedRows.size === filteredData.length
                       }
                       onCheckedChange={(checked) => handleSelectAll(!!checked)}
+                      suppressHydrationWarning
                     />
                   </TableHead>
                   <TableHead>Code</TableHead>
@@ -372,6 +363,7 @@ export function CompetencyListTable({ initialData }: { initialData: CompetencySe
                       <Checkbox
                         checked={selectedRows.has(item.id)}
                         onCheckedChange={() => handleSelectRow(item.id)}
+                        suppressHydrationWarning
                       />
                     </TableCell>
                     <TableCell>{item.code}</TableCell>
