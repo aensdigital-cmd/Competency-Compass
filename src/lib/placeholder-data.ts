@@ -1,6 +1,6 @@
 
 
-import type { Employee, Competency, EmployeeCompetency, SkillLevel, CompetencySetting, CompetencyCategory } from '@/lib/types';
+import type { Employee, Competency, EmployeeCompetency, SkillLevel, CompetencySetting, CompetencyCategory, JobTitle } from '@/lib/types';
 
 export const employees: Employee[] = [
   { id: '1', name: 'Alice Johnson', email: 'alice.j@example.com', role: 'Senior Software Engineer', department: 'Engineering', avatarUrl: 'https://picsum.photos/seed/1/100/100', manager: 'Bob Williams', hireDate: '2021-03-15' },
@@ -216,4 +216,15 @@ export const competencyCategoryData: CompetencyCategory[] = [
   { id: '3', code: 'MR', categoryName: 'Manage Relationship', description: 'Competencies related to Manage Relationship', active: true, competencies: [] },
   { id: '4', code: 'MP', categoryName: 'Manage Problem', description: 'Competencies related to Manage Problem', active: true, competencies: [] },
   { id: '5', code: 'LS', categoryName: 'Leadership', description: 'Competencies related to Leadership', active: true, competencies: [] },
+];
+
+export const jobTitleData: JobTitle[] = [
+    { id: 'jt1', code: '00-00', titleName: 'Head of Human Capital' },
+    { id: 'jt2', code: 'SHCobn', titleName: 'Section Head of Comben' },
+    { id: 'jt3', code: 'SPCTA', titleName: 'Specialist TA' },
+    { id: 'jt4', code: 'DEPTHED', titleName: 'Head of HC' },
+    { id: 'jt5', code: 'DTYOPD', titleName: 'Deputy OPD' },
+    { id: 'jt6', code: 'SHTM', titleName: 'Section Head of TM' },
+    { id: 'jt7', code: 'TM', titleName: 'TM Specialist' },
+    { id: 'jt8', code: 'ITBA', titleName: 'Business Analyst' },
 ];

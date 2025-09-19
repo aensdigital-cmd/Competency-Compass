@@ -102,7 +102,7 @@ export default function Header() {
                           <DropdownMenuPortal>
                           <DropdownMenuSubContent>
                               <DropdownMenuItem asChild>
-                              <Link href="/competencies">Job Title</Link>
+                              <Link href="/settings/job-title">Job Title</Link>
                               </DropdownMenuItem>
                               <DropdownMenuItem asChild>
                               <Link href="/competencies">Job Role</Link>

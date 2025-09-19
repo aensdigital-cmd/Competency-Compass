@@ -83,3 +83,10 @@ export type CompetencyCategory = {
   active: boolean;
   competencies?: CompetencySetting[];
 };
+
+export type JobTitle = {
+    id: string;
+    code: string;
+    titleName: string;
+    description?: string;
+};
