@@ -29,6 +29,7 @@ import {
   CheckCircle2,
   XCircle,
   Upload,
+  Download,
 } from 'lucide-react';
 import type { CompetencySetting, ProficiencyIndicator } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
@@ -214,6 +215,32 @@ export function CompetencyListTable({ initialData }: { initialData: CompetencySe
     reader.readAsBinaryString(file);
   };
 
+  const handleDownloadTemplate = () => {
+    const headers = [
+      "Code", 
+      "Competency Name", 
+      "Type", 
+      "Definition", 
+      "Active",
+      "Level 1",
+      "Description 1",
+      "Level 2",
+      "Description 2",
+      "Level 3",
+      "Description 3"
+    ];
+    const sampleData = [
+      ["FIN-01", "Financial Analysis", "Skill", "Ability to analyze financial data.", true, 1, "Basic understanding", 2, "Can create reports", 3, "Advanced modeling"],
+      ["LEAD-02", "Team Leadership", "Personal Characteristic / Behaviour", "Ability to lead and motivate a team.", true, 1, "Understands theory", 2, "Can lead small projects", 3, "Leads complex teams"]
+    ];
+
+    const worksheetData = [headers, ...sampleData];
+    const worksheet = XLSX.utils.aoa_to_sheet(worksheetData);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Competency Template");
+    XLSX.writeFile(workbook, "Competency_Template.xlsx");
+  };
+
 
   return (
     <>
@@ -340,13 +367,21 @@ export function CompetencyListTable({ initialData }: { initialData: CompetencySe
           <DialogHeader>
             <DialogTitle>Import Competencies from Excel</DialogTitle>
             <DialogDescription>
-              Select an .xlsx file to import. Make sure the columns match the required format: 
-              Code, Competency Name, Type, Definition, Active, Level 1, Description 1, Level 2, Description 2, etc.
+               Unggah file .xlsx untuk mengimpor data. Pastikan format kolom sesuai dengan template.
             </DialogDescription>
           </DialogHeader>
-          <div className="grid w-full max-w-sm items-center gap-1.5 py-4">
-            <Label htmlFor="excel-file">Excel File</Label>
-            <Input id="excel-file" type="file" accept=".xlsx" onChange={handleImportFile} />
+          <div className="space-y-4 py-4">
+            <div className="grid w-full max-w-sm items-center gap-1.5">
+              <Label htmlFor="excel-file">1. Upload File</Label>
+              <Input id="excel-file" type="file" accept=".xlsx" onChange={handleImportFile} />
+            </div>
+             <div className="grid w-full max-w-sm items-center gap-1.5">
+              <Label>2. Download Template</Label>
+              <Button variant="outline" onClick={handleDownloadTemplate}>
+                <Download className="mr-2 h-4 w-4" />
+                Download Template
+              </Button>
+            </div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setIsImportDialogOpen(false)}>Close</Button>
