@@ -88,7 +88,7 @@ export const employeeCompetencies: Record<string, EmployeeCompetency[]> = {
     { competency: competencies[3], currentLevel: 'Expert', targetLevel: 'Expert', assessments: [] },
   ],
   '6': [
-      { competency: competencies[0], currentLevel: 'Beginner', targetLevel: 'Intermediate', assessments: [] },
+      { competency: competencies[0], currentLevel: 'Beginger', targetLevel: 'Intermediate', assessments: [] },
   ]
 };
 
@@ -110,10 +110,100 @@ export const competencySettingsData: CompetencySetting[] = [
         { level: 5, description: 'Mampu menyusun strategi dan pengelolaan administrasi dalam lingkup skala perusahaan.' },
       ]
     },
-    { id: '2', code: 'MIN', competencyName: 'Mining Industry Knowledge', type: 'Knowledge', definition: '-', active: true, behaviours: [], proficiencyScale: [] },
-    { id: '3', code: 'CC3', competencyName: 'Collaboration', type: 'Skill', definition: '-', active: true, behaviours: [], proficiencyScale: [] },
-    { id: '4', code: 'HSE', competencyName: 'Health and Safety Management', type: 'Skill', definition: '-', active: true, behaviours: [], proficiencyScale: [] },
-    { id: '5', code: 'KOL', competencyName: 'Kolaboratif (Collaboration)', type: 'Skill', definition: '-', active: true, behaviours: [], proficiencyScale: [] },
-    { id: '6', code: 'AGL', competencyName: 'Adaptif (Agility)', type: 'Skill', definition: '-', active: true, behaviours: [], proficiencyScale: [] },
-    { id: '7', code: 'LYL', competencyName: 'Loyal (Organizational Commitment)', type: 'Skill', definition: '-', active: false, behaviours: [], proficiencyScale: [] },
+    { 
+      id: '2', 
+      code: 'MIN', 
+      competencyName: 'Mining Industry Knowledge', 
+      type: 'Knowledge', 
+      definition: 'Memahami prinsip-prinsip dasar industri pertambangan, termasuk siklus hidup tambang, peraturan, dan praktik terbaik.', 
+      active: true, 
+      behaviours: [], 
+      proficiencyScale: [
+        { level: 1, description: 'Mengetahui terminologi dasar pertambangan.' },
+        { level: 2, description: 'Dapat menjelaskan tahapan utama dalam operasi penambangan.' },
+        { level: 3, description: 'Menganalisis dampak lingkungan dan sosial dari kegiatan pertambangan.' },
+        { level: 4, description: 'Mengelola aspek operasional tambang skala kecil.' },
+        { level: 5, description: 'Mengembangkan strategi jangka panjang untuk operasi pertambangan yang berkelanjutan.' },
+      ]
+    },
+    { 
+      id: '3', 
+      code: 'CC3', 
+      competencyName: 'Collaboration', 
+      type: 'Skill', 
+      definition: 'Kemampuan untuk bekerja secara efektif dengan orang lain untuk mencapai tujuan bersama.', 
+      active: true, 
+      behaviours: [], 
+      proficiencyScale: [
+        { level: 1, description: 'Berpartisipasi aktif dalam diskusi tim.' },
+        { level: 2, description: 'Membangun hubungan kerja yang positif dengan rekan kerja.' },
+        { level: 3, description: 'Memfasilitasi diskusi kelompok untuk mencapai konsensus.' },
+        { level: 4, description: 'Memimpin tim lintas fungsi dalam proyek yang kompleks.' },
+        { level: 5, description: 'Menciptakan budaya kolaborasi di seluruh organisasi.' },
+      ] 
+    },
+    { 
+      id: '4', 
+      code: 'HSE', 
+      competencyName: 'Health and Safety Management', 
+      type: 'Skill', 
+      definition: 'Menerapkan dan mengelola program kesehatan dan keselamatan kerja untuk memastikan lingkungan kerja yang aman.', 
+      active: true, 
+      behaviours: [], 
+      proficiencyScale: [
+        { level: 1, description: 'Mengidentifikasi bahaya umum di tempat kerja.' },
+        { level: 2, description: 'Melakukan inspeksi keselamatan rutin.' },
+        { level: 3, description: 'Mengembangkan prosedur keselamatan dan memberikan pelatihan.' },
+        { level: 4, description: 'Menyelidiki insiden dan menerapkan tindakan korektif.' },
+        { level: 5, description: 'Merancang dan mengimplementasikan sistem manajemen K3 yang komprehensif.' },
+      ] 
+    },
+    { 
+      id: '5', 
+      code: 'KOL', 
+      competencyName: 'Kolaboratif (Collaboration)', 
+      type: 'Skill', 
+      definition: 'Bekerja sama secara proaktif dengan rekan kerja dan pemangku kepentingan untuk mencapai hasil yang optimal.', 
+      active: true, 
+      behaviours: [], 
+      proficiencyScale: [
+        { level: 1, description: 'Mendengarkan secara aktif dan menghargai pendapat orang lain.' },
+        { level: 2, description: 'Berbagi informasi dan sumber daya secara sukarela.' },
+        { level: 3, description: 'Memberikan umpan balik yang membangun kepada anggota tim.' },
+        { level: 4, description: 'Mengelola konflik secara konstruktif.' },
+        { level: 5, description: 'Mendorong sinergi dan inovasi melalui kerja sama tim.' },
+      ] 
+    },
+    { 
+      id: '6', 
+      code: 'AGL', 
+      competencyName: 'Adaptif (Agility)', 
+      type: 'Skill', 
+      definition: 'Kemampuan untuk beradaptasi dengan cepat terhadap perubahan lingkungan, prioritas, dan tuntutan pekerjaan.', 
+      active: true, 
+      behaviours: [], 
+      proficiencyScale: [
+        { level: 1, description: 'Terbuka terhadap ide-ide baru dan cara kerja yang berbeda.' },
+        { level: 2, description: 'Menyesuaikan rencana sebagai respons terhadap informasi baru.' },
+        { level: 3, description: 'Tetap efektif di bawah tekanan dan dalam situasi yang tidak pasti.' },
+        { level: 4, description: 'Mempelajari keterampilan baru dengan cepat untuk memenuhi kebutuhan yang berubah.' },
+        { level: 5, description: 'Memimpin perubahan organisasi dan membantu orang lain menavigasi transisi.' },
+      ] 
+    },
+    { 
+      id: '7', 
+      code: 'LYL', 
+      competencyName: 'Loyal (Organizational Commitment)', 
+      type: 'Skill', 
+      definition: 'Menunjukkan komitmen terhadap tujuan, nilai, dan keberhasilan organisasi.', 
+      active: false, 
+      behaviours: [], 
+      proficiencyScale: [
+        { level: 1, description: 'Menunjukkan etos kerja yang kuat dan keandalan.' },
+        { level: 2, description: 'Berbicara secara positif tentang organisasi kepada orang lain.' },
+        { level: 3, description: 'Bertindak sebagai duta merek bagi perusahaan.' },
+        { level: 4, description: 'Memprioritaskan kepentingan organisasi di atas kepentingan pribadi.' },
+        { level: 5, description: 'Menginspirasi loyalitas dan komitmen pada orang lain.' },
+      ]
+    },
 ];
