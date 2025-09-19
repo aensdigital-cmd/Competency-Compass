@@ -205,7 +205,7 @@ export default function CompetencyCategoryDetailPage() {
             <div className="rounded-md border">
               <Table>
                 <TableHeader>
-                  <TableRow>
+                  <TableRow className="bg-muted/50 hover:bg-muted/50">
                     <TableHead>Code</TableHead>
                     <TableHead>Competency Name</TableHead>
                     <TableHead>Description</TableHead>
