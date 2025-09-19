@@ -206,7 +206,7 @@ export default function CompetencyCategoryDetailPage() {
                   <TableRow>
                     <TableHead>Code</TableHead>
                     <TableHead>Competency Name</TableHead>
-                    <TableHead>Type</TableHead>
+                    <TableHead>Description</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -215,7 +215,7 @@ export default function CompetencyCategoryDetailPage() {
                       <TableRow key={c.id}>
                         <TableCell>{c.code}</TableCell>
                         <TableCell>{c.competencyName}</TableCell>
-                        <TableCell>{c.type}</TableCell>
+                        <TableCell className="max-w-xs truncate">{c.definition}</TableCell>
                       </TableRow>
                     ))
                   ) : (
