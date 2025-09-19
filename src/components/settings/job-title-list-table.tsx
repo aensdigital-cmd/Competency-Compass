@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
   Table,
   TableBody,
@@ -12,12 +12,54 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Search, RotateCcw } from 'lucide-react';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Search, RotateCcw, Trash2, Plus } from 'lucide-react';
 import type { JobTitle } from '@/lib/types';
+import { useToast } from '@/hooks/use-toast';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import { JobTitleForm } from './job-title-form';
+import { jobTitleData } from '@/lib/placeholder-data';
 
 export function JobTitleListTable({ initialData }: { initialData: JobTitle[] }) {
   const [data, setData] = useState<JobTitle[]>(initialData);
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedRows, setSelectedRows] = useState<Set<string>>(new Set());
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    setData(initialData);
+  }, [initialData]);
+
+  const updateAndStoreData = (newData: JobTitle[]) => {
+    setData(newData);
+    try {
+      localStorage.setItem('jobTitles', JSON.stringify(newData));
+    } catch (error) {
+      console.error("Failed to save job titles to localStorage", error);
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Could not save changes.'
+      });
+    }
+  };
 
   const filteredData = useMemo(() => {
     return data.filter((item) => {
@@ -29,6 +71,58 @@ export function JobTitleListTable({ initialData }: { initialData: JobTitle[] }) 
       );
     });
   }, [data, searchQuery]);
+
+  const handleSelectRow = (id: string) => {
+    const newSelectedRows = new Set(selectedRows);
+    if (newSelectedRows.has(id)) {
+      newSelectedRows.delete(id);
+    } else {
+      newSelectedRows.add(id);
+    }
+    setSelectedRows(newSelectedRows);
+  };
+
+  const handleSelectAll = (checked: boolean) => {
+    if (checked) {
+      setSelectedRows(new Set(filteredData.map((item) => item.id)));
+    } else {
+      setSelectedRows(new Set());
+    }
+  };
+
+  const handleDelete = () => {
+    const newData = data.filter((item) => !selectedRows.has(item.id));
+    updateAndStoreData(newData);
+    setSelectedRows(new Set());
+    setIsDeleteDialogOpen(false);
+    toast({
+        title: 'Success',
+        description: `${selectedRows.size} job title(s) have been deleted.`,
+    });
+  };
+
+  const handleAddJobTitle = (newJobTitleData: Omit<JobTitle, 'id'>) => {
+    const newJobTitle: JobTitle = {
+      id: `jt-${Date.now()}`,
+      ...newJobTitleData,
+    };
+    updateAndStoreData([...data, newJobTitle]);
+    setIsAddDialogOpen(false);
+    toast({
+      title: 'Success',
+      description: 'New job title added successfully.',
+    });
+  };
+  
+  const handleReset = () => {
+    updateAndStoreData(jobTitleData);
+    setSearchQuery('');
+    setSelectedRows(new Set());
+    toast({
+        title: 'Data Reset',
+        description: 'Job titles have been reset to the initial data.',
+    });
+  }
 
   return (
     <>
@@ -46,8 +140,22 @@ export function JobTitleListTable({ initialData }: { initialData: JobTitle[] }) 
                   className="pl-8 w-64"
                 />
               </div>
-              <Button variant="outline" size="icon" onClick={() => setData(initialData)}>
+              <Button variant="outline" size="icon" onClick={handleReset}>
                 <RotateCcw className="h-4 w-4" />
+              </Button>
+            </div>
+            <div className="flex items-center gap-2">
+              <Button 
+                variant="destructive" 
+                onClick={() => setIsDeleteDialogOpen(true)}
+                disabled={selectedRows.size === 0}
+              >
+                <Trash2 className="mr-2 h-4 w-4" />
+                Delete
+              </Button>
+              <Button onClick={() => setIsAddDialogOpen(true)}>
+                <Plus className="mr-2 h-4 w-4" />
+                Add
               </Button>
             </div>
           </div>
@@ -57,6 +165,15 @@ export function JobTitleListTable({ initialData }: { initialData: JobTitle[] }) 
             <Table>
               <TableHeader>
                 <TableRow>
+                   <TableHead className="w-[50px]">
+                    <Checkbox
+                      checked={
+                        selectedRows.size > 0 && selectedRows.size === filteredData.length
+                      }
+                      onCheckedChange={(checked) => handleSelectAll(!!checked)}
+                      suppressHydrationWarning
+                    />
+                  </TableHead>
                   <TableHead className="w-[80px]">No</TableHead>
                   <TableHead>Code</TableHead>
                   <TableHead>Title Name</TableHead>
@@ -67,6 +184,13 @@ export function JobTitleListTable({ initialData }: { initialData: JobTitle[] }) 
                 {filteredData.length > 0 ? (
                   filteredData.map((item, index) => (
                     <TableRow key={item.id}>
+                       <TableCell>
+                        <Checkbox
+                          checked={selectedRows.has(item.id)}
+                          onCheckedChange={() => handleSelectRow(item.id)}
+                          suppressHydrationWarning
+                        />
+                      </TableCell>
                       <TableCell>{index + 1}</TableCell>
                       <TableCell>{item.code}</TableCell>
                       <TableCell className="font-medium">{item.titleName}</TableCell>
@@ -75,7 +199,7 @@ export function JobTitleListTable({ initialData }: { initialData: JobTitle[] }) 
                   ))
                 ) : (
                     <TableRow>
-                        <TableCell colSpan={4} className="text-center h-24">
+                        <TableCell colSpan={5} className="text-center h-24">
                             No results found.
                         </TableCell>
                     </TableRow>
@@ -85,6 +209,38 @@ export function JobTitleListTable({ initialData }: { initialData: JobTitle[] }) 
           </div>
         </CardContent>
       </Card>
+      
+      <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+        <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+                <DialogTitle>Add Job Title</DialogTitle>
+            </DialogHeader>
+            <JobTitleForm
+                onSave={handleAddJobTitle}
+                onCancel={() => setIsAddDialogOpen(false)}
+            />
+        </DialogContent>
+      </Dialog>
+      
+      <AlertDialog
+        open={isDeleteDialogOpen}
+        onOpenChange={setIsDeleteDialogOpen}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. This will permanently delete the selected job titles.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDelete}>
+              Continue
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }
