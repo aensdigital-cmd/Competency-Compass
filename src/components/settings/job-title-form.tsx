@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -232,7 +233,7 @@ export function JobTitleForm({ onSave, onCancel, jobTitle }: JobTitleFormProps) 
                         <TableRow>
                             <TableHead className="w-[50px]"></TableHead>
                             <TableHead>Code</TableHead>
-                            <TableHead>Category Name</TableHead>
+                            <TableHead>Competency Name</TableHead>
                             <TableHead>Type</TableHead>
                             <TableHead>Description</TableHead>
                         </TableRow>
