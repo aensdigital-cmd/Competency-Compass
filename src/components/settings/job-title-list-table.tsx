@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   Table,
   TableBody,
@@ -42,6 +43,7 @@ export function JobTitleListTable({ initialData }: { initialData: JobTitle[] }) 
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const { toast } = useToast();
+  const router = useRouter();
 
   useEffect(() => {
     setData(initialData);
@@ -123,6 +125,10 @@ export function JobTitleListTable({ initialData }: { initialData: JobTitle[] }) 
         description: 'Job titles have been reset to the initial data.',
     });
   }
+  
+  const handleRowClick = (id: string) => {
+    router.push(`/settings/job-title/${id}`);
+  };
 
   return (
     <>
@@ -182,8 +188,12 @@ export function JobTitleListTable({ initialData }: { initialData: JobTitle[] }) 
               <TableBody>
                 {filteredData.length > 0 ? (
                   filteredData.map((item) => (
-                    <TableRow key={item.id}>
-                       <TableCell>
+                    <TableRow 
+                      key={item.id} 
+                      onClick={() => handleRowClick(item.id)}
+                      className="cursor-pointer"
+                    >
+                       <TableCell onClick={(e) => e.stopPropagation()}>
                         <Checkbox
                           checked={selectedRows.has(item.id)}
                           onCheckedChange={() => handleSelectRow(item.id)}
