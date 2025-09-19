@@ -35,8 +35,29 @@ import { PageHeader } from '@/components/shared/page-header';
 import { competencySettingsData } from '@/lib/placeholder-data';
 import { Separator } from '@/components/ui/separator';
 
+function LoadingSkeleton() {
+    return (
+      <div>
+        <PageHeader title="Competency Detail" description="Loading competency details..." />
+        <Card>
+            <CardHeader>
+                <CardTitle>Loading...</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <div className="space-y-4">
+                    <div className="h-8 bg-gray-200 rounded w-3/4"></div>
+                    <div className="h-4 bg-gray-200 rounded w-full"></div>
+                    <div className="h-4 bg-gray-200 rounded w-5/6"></div>
+                </div>
+            </CardContent>
+        </Card>
+      </div>
+    );
+}
+
 export default function CompetencyDetailPage() {
   const [competency, setCompetency] = useState<CompetencySetting | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const params = useParams();
@@ -45,32 +66,39 @@ export default function CompetencyDetailPage() {
   const id = typeof params.id === 'string' ? params.id : '';
 
   useEffect(() => {
-    if (id) {
-      try {
+    if (!id) return;
+
+    // This logic runs only on the client-side
+    setIsLoading(true);
+    let allCompetencies: CompetencySetting[];
+    try {
         const storedData = localStorage.getItem('competencySettings');
-        let allCompetencies: CompetencySetting[] = competencySettingsData;
-        if (storedData) {
-          allCompetencies = JSON.parse(storedData);
-        }
-        
-        const currentCompetency = allCompetencies.find((c) => c.id === id);
-        if (currentCompetency) {
-          setCompetency(currentCompetency);
-        } else {
-          // If not found after checking storage and placeholder, then it's a real 404
-          const initialCompetency = competencySettingsData.find(c => c.id === id);
-          if (initialCompetency) {
-            setCompetency(initialCompetency);
-          } else {
-            notFound();
-          }
-        }
-      } catch (error) {
-        console.error("Failed to load competency", error);
-        notFound();
-      }
+        allCompetencies = storedData ? JSON.parse(storedData) : competencySettingsData;
+    } catch (error) {
+        console.error("Failed to load competency data", error);
+        allCompetencies = competencySettingsData;
     }
+
+    const currentCompetency = allCompetencies.find((c) => c.id === id);
+
+    if (currentCompetency) {
+        setCompetency(currentCompetency);
+    } else {
+        // If it's not found in either localStorage or placeholder data, it's a 404.
+        notFound();
+    }
+    setIsLoading(false);
+
   }, [id]);
+
+  const getLatestData = (): CompetencySetting[] => {
+    try {
+        const storedData = localStorage.getItem('competencySettings');
+        return storedData ? JSON.parse(storedData) : competencySettingsData;
+    } catch {
+        return competencySettingsData;
+    }
+  };
 
   const updateAndStoreData = (newData: CompetencySetting[]) => {
     try {
@@ -87,66 +115,45 @@ export default function CompetencyDetailPage() {
 
   const handleSaveChanges = (updatedData: Omit<CompetencySetting, 'id'>) => {
     if (!competency) return;
-    try {
-        const storedData = localStorage.getItem('competencySettings');
-        let allCompetencies: CompetencySetting[] = [];
-        if (storedData) {
-            allCompetencies = JSON.parse(storedData);
-        } else {
-            allCompetencies = competencySettingsData;
-        }
-
-        const updatedCompetencies = allCompetencies.map(c => 
-            c.id === competency.id ? { ...c, ...updatedData } : c
-        );
-        updateAndStoreData(updatedCompetencies);
-        setCompetency({ ...competency, ...updatedData });
-        setIsEditDialogOpen(false);
-        toast({
-            title: 'Success',
-            description: 'Competency updated successfully.'
-        });
-        
-    } catch (error) {
-        toast({
-            variant: 'destructive',
-            title: 'Error',
-            description: 'Failed to update competency.'
-        });
-    }
+    
+    const allCompetencies = getLatestData();
+    const updatedCompetencies = allCompetencies.map(c => 
+        c.id === competency.id ? { ...c, ...updatedData } : c
+    );
+    
+    updateAndStoreData(updatedCompetencies);
+    setCompetency({ ...competency, ...updatedData });
+    setIsEditDialogOpen(false);
+    toast({
+        title: 'Success',
+        description: 'Competency updated successfully.'
+    });
   };
 
   const handleDeleteConfirm = () => {
     if (!competency) return;
-    try {
-        const storedData = localStorage.getItem('competencySettings');
-        let allCompetencies: CompetencySetting[] = [];
-        if (storedData) {
-            allCompetencies = JSON.parse(storedData);
-        } else {
-            allCompetencies = competencySettingsData;
-        }
-
-        const updatedCompetencies = allCompetencies.filter(c => c.id !== competency.id);
-        updateAndStoreData(updatedCompetencies);
-        setIsDeleteDialogOpen(false);
-        toast({
-            title: 'Success',
-            description: 'Competency deleted successfully.'
-        });
-        router.push('/settings/competency');
-    } catch (error) {
-         toast({
-            variant: 'destructive',
-            title: 'Error',
-            description: 'Failed to delete competency.'
-        });
-    }
+    
+    const allCompetencies = getLatestData();
+    const updatedCompetencies = allCompetencies.filter(c => c.id !== competency.id);
+    
+    updateAndStoreData(updatedCompetencies);
+    setIsDeleteDialogOpen(false);
+    toast({
+        title: 'Success',
+        description: 'Competency deleted successfully.'
+    });
+    router.push('/settings/competency');
   };
 
-  if (!competency) {
-    return <div>Loading...</div>;
+  if (isLoading) {
+    return <LoadingSkeleton />;
   }
+  
+  if (!competency) {
+    // This case should ideally be handled by the notFound() in useEffect
+    return <div>Competency not found.</div>;
+  }
+
 
   return (
     <>
