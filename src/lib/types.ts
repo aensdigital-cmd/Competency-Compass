@@ -106,5 +106,5 @@ export type JobFamily = {
     code: string;
     familyName: string;
     description?: string;
-    competencies: CompetencySetting[];
+    jobRoles: JobRole[];
 };

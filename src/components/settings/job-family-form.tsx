@@ -23,8 +23,8 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog';
 import { Checkbox } from '@/components/ui/checkbox';
-import type { JobFamily, CompetencySetting } from '@/lib/types';
-import { competencySettingsData as initialCompetencySettingsData } from '@/lib/placeholder-data';
+import type { JobFamily, JobRole } from '@/lib/types';
+import { jobRoleData as initialJobRoleData } from '@/lib/placeholder-data';
 import { useToast } from '@/hooks/use-toast';
 import { Plus, Trash2 } from 'lucide-react';
 
@@ -34,23 +34,23 @@ interface JobFamilyFormProps {
   jobFamily?: JobFamily;
 }
 
-function AddCompetencyDialog({
+function AddJobRoleDialog({
   open,
   onOpenChange,
   onAdd,
-  allCompetencies,
-  existingCompetencies,
+  allJobRoles,
+  existingJobRoles,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onAdd: (selected: CompetencySetting[]) => void;
-  allCompetencies: CompetencySetting[];
-  existingCompetencies: CompetencySetting[];
+  onAdd: (selected: JobRole[]) => void;
+  allJobRoles: JobRole[];
+  existingJobRoles: JobRole[];
 }) {
   const [selected, setSelected] = useState<Set<string>>(new Set());
 
-  const availableCompetencies = allCompetencies.filter(
-    c => !existingCompetencies.some(ec => ec.id === c.id)
+  const availableJobRoles = allJobRoles.filter(
+    c => !existingJobRoles.some(ec => ec.id === c.id)
   );
 
   const handleSelect = (id: string) => {
@@ -64,8 +64,8 @@ function AddCompetencyDialog({
   };
 
   const handleConfirmAdd = () => {
-    const competenciesToAdd = allCompetencies.filter(c => selected.has(c.id));
-    onAdd(competenciesToAdd);
+    const jobRolesToAdd = allJobRoles.filter(c => selected.has(c.id));
+    onAdd(jobRolesToAdd);
     onOpenChange(false);
     setSelected(new Set());
   };
@@ -74,9 +74,9 @@ function AddCompetencyDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-3xl">
         <DialogHeader>
-          <DialogTitle>Add Competencies</DialogTitle>
+          <DialogTitle>Add Job Roles</DialogTitle>
           <DialogDescription>
-            Select the competencies you want to add to this job family.
+            Select the job roles you want to add to this job family.
           </DialogDescription>
         </DialogHeader>
         <div className="max-h-[60vh] overflow-y-auto">
@@ -85,29 +85,29 @@ function AddCompetencyDialog({
               <TableRow>
                 <TableHead className="w-[50px]"></TableHead>
                 <TableHead>Code</TableHead>
-                <TableHead>Competency Name</TableHead>
-                <TableHead>Type</TableHead>
+                <TableHead>Role Name</TableHead>
+                <TableHead>Description</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {availableCompetencies.length > 0 ? (
-                availableCompetencies.map(competency => (
-                  <TableRow key={competency.id}>
+              {availableJobRoles.length > 0 ? (
+                availableJobRoles.map(jobRole => (
+                  <TableRow key={jobRole.id}>
                     <TableCell>
                       <Checkbox
-                        checked={selected.has(competency.id)}
-                        onCheckedChange={() => handleSelect(competency.id)}
+                        checked={selected.has(jobRole.id)}
+                        onCheckedChange={() => handleSelect(jobRole.id)}
                       />
                     </TableCell>
-                    <TableCell>{competency.code}</TableCell>
-                    <TableCell>{competency.competencyName}</TableCell>
-                    <TableCell>{competency.type}</TableCell>
+                    <TableCell>{jobRole.code}</TableCell>
+                    <TableCell>{jobRole.roleName}</TableCell>
+                    <TableCell>{jobRole.description}</TableCell>
                   </TableRow>
                 ))
               ) : (
                  <TableRow>
                     <TableCell colSpan={4} className="text-center h-24">
-                        All competencies have been added.
+                        All job roles have been added.
                     </TableCell>
                 </TableRow>
               )}
@@ -129,20 +129,20 @@ export function JobFamilyForm({ onSave, onCancel, jobFamily }: JobFamilyFormProp
   const [code, setCode] = useState(jobFamily?.code || '');
   const [familyName, setFamilyName] = useState(jobFamily?.familyName || '');
   const [description, setDescription] = useState(jobFamily?.description || '');
-  const [competencies, setCompetencies] = useState<CompetencySetting[]>(jobFamily?.competencies || []);
-  const [allCompetencies, setAllCompetencies] = useState<CompetencySetting[]>([]);
-  const [selectedCompetencies, setSelectedCompetencies] = useState<Set<string>>(new Set());
-  const [isAddCompetencyDialogOpen, setIsAddCompetencyDialogOpen] = useState(false);
+  const [jobRoles, setJobRoles] = useState<JobRole[]>(jobFamily?.jobRoles || []);
+  const [allJobRoles, setAllJobRoles] = useState<JobRole[]>([]);
+  const [selectedJobRoles, setSelectedJobRoles] = useState<Set<string>>(new Set());
+  const [isAddJobRoleDialogOpen, setIsAddJobRoleDialogOpen] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
     try {
-      const storedData = localStorage.getItem('competencySettings');
-      const data = storedData ? JSON.parse(storedData) : initialCompetencySettingsData;
-      setAllCompetencies(data);
+      const storedData = localStorage.getItem('jobRoles');
+      const data = storedData ? JSON.parse(storedData) : initialJobRoleData;
+      setAllJobRoles(data);
     } catch (error) {
-      console.error("Failed to load competency settings from localStorage", error);
-      setAllCompetencies(initialCompetencySettingsData);
+      console.error("Failed to load job roles from localStorage", error);
+      setAllJobRoles(initialJobRoleData);
     }
   }, []);
 
@@ -156,34 +156,34 @@ export function JobFamilyForm({ onSave, onCancel, jobFamily }: JobFamilyFormProp
       });
       return;
     }
-    onSave({ code, familyName, description, competencies });
+    onSave({ code, familyName, description, jobRoles });
   };
 
-  const handleAddCompetencies = (newlySelected: CompetencySetting[]) => {
-    setCompetencies(prev => {
-        const newCompetencies = [...prev];
+  const handleAddJobRoles = (newlySelected: JobRole[]) => {
+    setJobRoles(prev => {
+        const newJobRoles = [...prev];
         newlySelected.forEach(newItem => {
-            if (!newCompetencies.some(existing => existing.id === newItem.id)) {
-                newCompetencies.push(newItem);
+            if (!newJobRoles.some(existing => existing.id === newItem.id)) {
+                newJobRoles.push(newItem);
             }
         });
-        return newCompetencies;
+        return newJobRoles;
     });
   };
 
-  const handleDeleteCompetencies = () => {
-    setCompetencies(competencies.filter(c => !selectedCompetencies.has(c.id)));
-    setSelectedCompetencies(new Set());
+  const handleDeleteJobRoles = () => {
+    setJobRoles(jobRoles.filter(c => !selectedJobRoles.has(c.id)));
+    setSelectedJobRoles(new Set());
   };
 
-  const handleSelectCompetency = (id: string) => {
-    const newSelected = new Set(selectedCompetencies);
+  const handleSelectJobRole = (id: string) => {
+    const newSelected = new Set(selectedJobRoles);
     if (newSelected.has(id)) {
         newSelected.delete(id);
     } else {
         newSelected.add(id);
     }
-    setSelectedCompetencies(newSelected);
+    setSelectedJobRoles(newSelected);
   }
 
   return (
@@ -209,20 +209,20 @@ export function JobFamilyForm({ onSave, onCancel, jobFamily }: JobFamilyFormProp
         <div className="space-y-4">
             <div className="flex justify-between items-center">
                 <div className="flex items-center gap-2">
-                    <h3 className="text-lg font-medium">Competency List</h3>
-                    <span className="text-sm font-medium text-muted-foreground">({competencies.length})</span>
+                    <h3 className="text-lg font-medium">Job Role List</h3>
+                    <span className="text-sm font-medium text-muted-foreground">({jobRoles.length})</span>
                 </div>
                 <div className="flex items-center gap-2">
                     <Button 
                         type="button" 
                         variant="destructive"
                         size="sm"
-                        onClick={handleDeleteCompetencies}
-                        disabled={selectedCompetencies.size === 0}
+                        onClick={handleDeleteJobRoles}
+                        disabled={selectedJobRoles.size === 0}
                     >
                         <Trash2 className="mr-2 h-4 w-4" /> Delete
                     </Button>
-                    <Button type="button" size="sm" onClick={() => setIsAddCompetencyDialogOpen(true)}>
+                    <Button type="button" size="sm" onClick={() => setIsAddJobRoleDialogOpen(true)}>
                         <Plus className="mr-2 h-4 w-4" /> Add
                     </Button>
                 </div>
@@ -233,30 +233,28 @@ export function JobFamilyForm({ onSave, onCancel, jobFamily }: JobFamilyFormProp
                         <TableRow>
                             <TableHead className="w-[50px]"></TableHead>
                             <TableHead>Code</TableHead>
-                            <TableHead>Competency Name</TableHead>
-                            <TableHead>Type</TableHead>
+                            <TableHead>Role Name</TableHead>
                             <TableHead>Description</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {competencies.length > 0 ? (
-                            competencies.map(c => (
-                                <TableRow key={c.id}>
+                        {jobRoles.length > 0 ? (
+                            jobRoles.map(jr => (
+                                <TableRow key={jr.id}>
                                     <TableCell>
                                         <Checkbox 
-                                            checked={selectedCompetencies.has(c.id)}
-                                            onCheckedChange={() => handleSelectCompetency(c.id)}
+                                            checked={selectedJobRoles.has(jr.id)}
+                                            onCheckedChange={() => handleSelectJobRole(jr.id)}
                                         />
                                     </TableCell>
-                                    <TableCell>{c.code}</TableCell>
-                                    <TableCell>{c.competencyName}</TableCell>
-                                    <TableCell>{c.type}</TableCell>
-                                    <TableCell className="max-w-xs truncate">{c.definition}</TableCell>
+                                    <TableCell>{jr.code}</TableCell>
+                                    <TableCell>{jr.roleName}</TableCell>
+                                    <TableCell className="max-w-xs truncate">{jr.description}</TableCell>
                                 </TableRow>
                             ))
                         ) : (
                             <TableRow>
-                                <TableCell colSpan={5} className="text-center h-24">
+                                <TableCell colSpan={4} className="text-center h-24">
                                     No records found.
                                 </TableCell>
                             </TableRow>
@@ -273,12 +271,12 @@ export function JobFamilyForm({ onSave, onCancel, jobFamily }: JobFamilyFormProp
             <Button type="submit">Save</Button>
         </div>
       </form>
-      <AddCompetencyDialog
-          open={isAddCompetencyDialogOpen}
-          onOpenChange={setIsAddCompetencyDialogOpen}
-          onAdd={handleAddCompetencies}
-          allCompetencies={allCompetencies}
-          existingCompetencies={competencies}
+      <AddJobRoleDialog
+          open={isAddJobRoleDialogOpen}
+          onOpenChange={setIsAddJobRoleDialogOpen}
+          onAdd={handleAddJobRoles}
+          allJobRoles={allJobRoles}
+          existingJobRoles={jobRoles}
       />
     </>
   );

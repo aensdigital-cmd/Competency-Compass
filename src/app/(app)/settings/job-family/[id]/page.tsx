@@ -191,31 +191,29 @@ export default function JobFamilyDetailPage() {
            </div>
           <Separator />
           <div>
-            <h3 className="font-semibold text-lg mb-2">Competency List</h3>
+            <h3 className="font-semibold text-lg mb-2">Job Role List</h3>
             <div className="rounded-md border">
               <Table>
                 <TableHeader>
                   <TableRow className="bg-muted/50 hover:bg-muted/50">
                     <TableHead>Code</TableHead>
-                    <TableHead>Competency Name</TableHead>
-                    <TableHead>Type</TableHead>
+                    <TableHead>Role Name</TableHead>
                     <TableHead>Description</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {jobFamily.competencies && jobFamily.competencies.length > 0 ? (
-                    jobFamily.competencies.map((c) => (
-                      <TableRow key={c.id}>
-                        <TableCell>{c.code}</TableCell>
-                        <TableCell>{c.competencyName}</TableCell>
-                        <TableCell>{c.type}</TableCell>
-                        <TableCell className="max-w-xs truncate">{c.definition}</TableCell>
+                  {jobFamily.jobRoles && jobFamily.jobRoles.length > 0 ? (
+                    jobFamily.jobRoles.map((jr) => (
+                      <TableRow key={jr.id}>
+                        <TableCell>{jr.code}</TableCell>
+                        <TableCell>{jr.roleName}</TableCell>
+                        <TableCell className="max-w-xs truncate">{jr.description}</TableCell>
                       </TableRow>
                     ))
                   ) : (
                     <TableRow>
-                      <TableCell colSpan={4} className="text-center h-24">
-                        No competencies assigned to this job family.
+                      <TableCell colSpan={3} className="text-center h-24">
+                        No job roles assigned to this job family.
                       </TableCell>
                     </TableRow>
                   )}
