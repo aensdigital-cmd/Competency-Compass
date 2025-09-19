@@ -1,4 +1,7 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import {
   CircleUser,
   Menu,
@@ -6,7 +9,6 @@ import {
   BookCopy,
   Users,
   ChevronDown,
-  Cloud,
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -30,6 +32,9 @@ import {
 } from '@/components/ui/navigation-menu';
 
 export default function Header() {
+  const pathname = usePathname();
+  const showCompetencyMenus = pathname.startsWith('/competencies') || pathname.startsWith('/settings/competency') || pathname === '/ai-suggestions';
+
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
       <Sheet>
@@ -59,79 +64,81 @@ export default function Header() {
         </SheetContent>
       </Sheet>
       
-      <NavigationMenu className="hidden sm:flex">
-        <NavigationMenuList>
-            {/* Settings Dropdown */}
-            <NavigationMenuItem>
-                <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="gap-1">
-                        Settings <ChevronDown className="h-4 w-4" />
-                    </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="start">
-                    <DropdownMenuSub>
-                        <DropdownMenuSubTrigger>
-                        <span>Competency</span>
-                        </DropdownMenuSubTrigger>
-                        <DropdownMenuPortal>
-                        <DropdownMenuSubContent>
-                            <DropdownMenuItem asChild>
-                            <Link href="/settings/competency">Competency List</Link>
-                            </DropdownMenuItem>
-                            <DropdownMenuItem asChild>
-                            <Link href="/competencies">Competency Category</Link>
-                            </DropdownMenuItem>
-                            <DropdownMenuItem asChild>
-                            <Link href="/competencies">Competency Model</Link>
-                            </DropdownMenuItem>
-                        </DropdownMenuSubContent>
-                        </DropdownMenuPortal>
-                    </DropdownMenuSub>
-                    <DropdownMenuSub>
-                        <DropdownMenuSubTrigger>
-                        <span>Job Competency</span>
-                        </DropdownMenuSubTrigger>
-                        <DropdownMenuPortal>
-                        <DropdownMenuSubContent>
-                            <DropdownMenuItem asChild>
-                            <Link href="/competencies">Job Title</Link>
-                            </DropdownMenuItem>
-                            <DropdownMenuItem asChild>
-                            <Link href="/competencies">Job Role</Link>
-                            </DropdownMenuItem>
-                             <DropdownMenuItem asChild>
-                            <Link href="/competencies">Job Family</Link>
-                            </DropdownMenuItem>
-                        </DropdownMenuSubContent>
-                        </DropdownMenuPortal>
-                    </DropdownMenuSub>
-                    <DropdownMenuItem asChild><Link href="/ai-suggestions">AI Suggestions</Link></DropdownMenuItem>
-                    <DropdownMenuItem asChild><Link href="/competencies">Parameter</Link></DropdownMenuItem>
-                    <DropdownMenuItem asChild><Link href="/competencies">Position</Link></DropdownMenuItem>
-                    </DropdownMenuContent>
-                </DropdownMenu>
-            </NavigationMenuItem>
-             {/* Competency Dropdown */}
-             <NavigationMenuItem>
-                <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="gap-1">
-                        Competency <ChevronDown className="h-4 w-4" />
-                    </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="start">
-                        <DropdownMenuItem asChild>
-                            <Link href="/competencies">Competency Detail</Link>
-                        </DropdownMenuItem>
-                        <DropdownMenuItem asChild>
-                            <Link href="/competencies">Assessment</Link>
-                        </DropdownMenuItem>
-                    </DropdownMenuContent>
-                </DropdownMenu>
-            </NavigationMenuItem>
-        </NavigationMenuList>
-      </NavigationMenu>
+      {showCompetencyMenus && (
+        <NavigationMenu className="hidden sm:flex">
+          <NavigationMenuList>
+              {/* Settings Dropdown */}
+              <NavigationMenuItem>
+                  <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" className="gap-1">
+                          Settings <ChevronDown className="h-4 w-4" />
+                      </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="start">
+                      <DropdownMenuSub>
+                          <DropdownMenuSubTrigger>
+                          <span>Competency</span>
+                          </DropdownMenuSubTrigger>
+                          <DropdownMenuPortal>
+                          <DropdownMenuSubContent>
+                              <DropdownMenuItem asChild>
+                              <Link href="/settings/competency">Competency List</Link>
+                              </DropdownMenuItem>
+                              <DropdownMenuItem asChild>
+                              <Link href="/competencies">Competency Category</Link>
+                              </DropdownMenuItem>
+                              <DropdownMenuItem asChild>
+                              <Link href="/competencies">Competency Model</Link>
+                              </DropdownMenuItem>
+                          </DropdownMenuSubContent>
+                          </DropdownMenuPortal>
+                      </DropdownMenuSub>
+                      <DropdownMenuSub>
+                          <DropdownMenuSubTrigger>
+                          <span>Job Competency</span>
+                          </DropdownMenuSubTrigger>
+                          <DropdownMenuPortal>
+                          <DropdownMenuSubContent>
+                              <DropdownMenuItem asChild>
+                              <Link href="/competencies">Job Title</Link>
+                              </DropdownMenuItem>
+                              <DropdownMenuItem asChild>
+                              <Link href="/competencies">Job Role</Link>
+                              </DropdownMenuItem>
+                              <DropdownMenuItem asChild>
+                              <Link href="/competencies">Job Family</Link>
+                              </DropdownMenuItem>
+                          </DropdownMenuSubContent>
+                          </DropdownMenuPortal>
+                      </DropdownMenuSub>
+                      <DropdownMenuItem asChild><Link href="/ai-suggestions">AI Suggestions</Link></DropdownMenuItem>
+                      <DropdownMenuItem asChild><Link href="/competencies">Parameter</Link></DropdownMenuItem>
+                      <DropdownMenuItem asChild><Link href="/competencies">Position</Link></DropdownMenuItem>
+                      </DropdownMenuContent>
+                  </DropdownMenu>
+              </NavigationMenuItem>
+              {/* Competency Dropdown */}
+              <NavigationMenuItem>
+                  <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" className="gap-1">
+                          Competency <ChevronDown className="h-4 w-4" />
+                      </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="start">
+                          <DropdownMenuItem asChild>
+                              <Link href="/competencies">Competency Detail</Link>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem asChild>
+                              <Link href="/competencies">Assessment</Link>
+                          </DropdownMenuItem>
+                      </DropdownMenuContent>
+                  </DropdownMenu>
+              </NavigationMenuItem>
+          </NavigationMenuList>
+        </NavigationMenu>
+      )}
 
       <div className="relative ml-auto flex-1 md:grow-0">
         <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
