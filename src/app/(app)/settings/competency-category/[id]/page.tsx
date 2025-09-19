@@ -180,13 +180,13 @@ export default function CompetencyCategoryDetailPage() {
       </PageHeader>
       
       <Card>
-        <CardHeader>
-          <CardTitle>
+        <CardHeader className="bg-gray-800 text-white p-4 rounded-t-lg">
+          <CardTitle className="text-xl">
             {category.categoryName} ({category.code})
           </CardTitle>
-          <CardDescription>{category.description}</CardDescription>
+          <CardDescription className="text-gray-300">{category.description}</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-6">
+        <CardContent className="p-6 space-y-6">
           <div className="flex items-center gap-2">
             <span className="font-semibold">Status:</span>
             {category.active ? (
