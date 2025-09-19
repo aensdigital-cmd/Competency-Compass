@@ -183,7 +183,7 @@ export function CompetencyCategoryForm({ onSave, onCancel, category }: Competenc
 
   return (
     <>
-    <form onSubmit={handleSubmit} className="space-y-6 py-4">
+    <form onSubmit={handleSubmit} className="space-y-6 py-4 max-h-[70vh] overflow-y-auto pr-4">
       <div className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
@@ -288,7 +288,7 @@ export function CompetencyCategoryForm({ onSave, onCancel, category }: Competenc
         </div>
       </div>
 
-      <div className="flex justify-end gap-2 pt-4 border-t">
+      <div className="flex justify-end gap-2 pt-4 border-t sticky bottom-0 bg-background py-4">
         <Button type="button" variant="outline" onClick={onCancel}>
           Cancel
         </Button>

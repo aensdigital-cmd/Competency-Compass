@@ -2,6 +2,7 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   Table,
   TableBody,
@@ -50,6 +51,7 @@ export function CompetencyCategoryListTable({ initialData }: { initialData: Comp
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const { toast } = useToast();
+  const router = useRouter();
 
   useEffect(() => {
     setData(initialData);
@@ -118,6 +120,10 @@ export function CompetencyCategoryListTable({ initialData }: { initialData: Comp
       description: 'New competency category added successfully.',
     });
   };
+  
+  const handleRowClick = (id: string) => {
+    router.push(`/settings/competency-category/${id}`);
+  };
 
   return (
     <>
@@ -179,6 +185,7 @@ export function CompetencyCategoryListTable({ initialData }: { initialData: Comp
                 {filteredData.map((item) => (
                   <TableRow 
                     key={item.id}
+                    onClick={() => handleRowClick(item.id)}
                     className="cursor-pointer"
                   >
                     <TableCell onClick={(e) => e.stopPropagation()}>
@@ -205,7 +212,7 @@ export function CompetencyCategoryListTable({ initialData }: { initialData: Comp
       </Card>
 
       <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-        <DialogContent>
+        <DialogContent className="sm:max-w-4xl">
           <DialogHeader>
             <DialogTitle>Competency Category - Add</DialogTitle>
           </DialogHeader>

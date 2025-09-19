@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -180,7 +181,7 @@ export function CompetencyForm({ onSave, onCancel, competency }: CompetencyFormP
 
         </div>
 
-        <div className="flex justify-end gap-2 pt-4 border-t">
+        <div className="flex justify-end gap-2 pt-4 border-t sticky bottom-0 bg-background py-4">
             <Button type="button" variant="outline" onClick={onCancel}>
             Cancel
             </Button>
