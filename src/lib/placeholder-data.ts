@@ -1,6 +1,6 @@
 
 
-import type { Employee, Competency, EmployeeCompetency, SkillLevel, CompetencySetting, CompetencyCategory, JobTitle, JobRole } from '@/lib/types';
+import type { Employee, Competency, EmployeeCompetency, SkillLevel, CompetencySetting, CompetencyCategory, JobTitle, JobRole, JobFamily } from '@/lib/types';
 
 export const employees: Employee[] = [
   { id: '1', name: 'Alice Johnson', email: 'alice.j@example.com', role: 'Senior Software Engineer', department: 'Engineering', avatarUrl: 'https://picsum.photos/seed/1/100/100', manager: 'Bob Williams', hireDate: '2021-03-15' },
@@ -234,4 +234,11 @@ export const jobRoleData: JobRole[] = [
     { id: 'jr2', code: 'HRM', roleName: 'Human Resources Manager', description: 'Manages HR functions and staff.', competencies: [] },
     { id: 'jr3', code: 'DEV', roleName: 'Developer', description: 'Develops and maintains software applications.', competencies: [] },
     { id: 'jr4', code: 'QA', roleName: 'Quality Assurance', description: 'Ensures software quality through testing.', competencies: [] },
+];
+
+export const jobFamilyData: JobFamily[] = [
+    { id: 'jf1', code: 'ENG', familyName: 'Engineering', description: 'Covers all engineering roles.', competencies: [] },
+    { id: 'jf2', code: 'PROD', familyName: 'Product', description: 'Covers all product management and design roles.', competencies: [] },
+    { id: 'jf3', code: 'HR', familyName: 'Human Resources', description: 'Covers all HR-related roles.', competencies: [] },
+    { id: 'jf4', code: 'FIN', familyName: 'Finance', description: 'Covers all finance and accounting roles.', competencies: [] },
 ];

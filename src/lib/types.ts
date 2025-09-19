@@ -99,3 +99,11 @@ export type JobRole = {
     description?: string;
     competencies: CompetencySetting[];
 };
+
+export type JobFamily = {
+    id: string;
+    code: string;
+    familyName: string;
+    description?: string;
+    competencies: CompetencySetting[];
+};
