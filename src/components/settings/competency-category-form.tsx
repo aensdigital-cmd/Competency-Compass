@@ -25,7 +25,7 @@ import {
 } from '@/components/ui/dialog';
 import { Checkbox } from '@/components/ui/checkbox';
 import type { CompetencyCategory, CompetencySetting } from '@/lib/types';
-import { competencySettingsData } from '@/lib/placeholder-data';
+import { competencySettingsData as initialCompetencySettingsData } from '@/lib/placeholder-data';
 import { useToast } from '@/hooks/use-toast';
 import { Plus, Trash2 } from 'lucide-react';
 
@@ -39,23 +39,20 @@ function AddCompetencyDialog({
   open,
   onOpenChange,
   onAdd,
+  allCompetencies,
   existingCompetencies,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onAdd: (selected: CompetencySetting[]) => void;
+  allCompetencies: CompetencySetting[];
   existingCompetencies: CompetencySetting[];
 }) {
-  const [allCompetencies, setAllCompetencies] = useState<CompetencySetting[]>([]);
   const [selected, setSelected] = useState<Set<string>>(new Set());
 
-  useEffect(() => {
-    // In a real app, you'd fetch this. For now, we use placeholder data.
-    // We also filter out competencies that are already in the list.
-    const existingIds = new Set(existingCompetencies.map(c => c.id));
-    const availableCompetencies = competencySettingsData.filter(c => !existingIds.has(c.id));
-    setAllCompetencies(availableCompetencies);
-  }, [existingCompetencies]);
+  const availableCompetencies = allCompetencies.filter(
+    c => !existingCompetencies.some(ec => ec.id === c.id)
+  );
 
   const handleSelect = (id: string) => {
     const newSelected = new Set(selected);
@@ -71,6 +68,7 @@ function AddCompetencyDialog({
     const competenciesToAdd = allCompetencies.filter(c => selected.has(c.id));
     onAdd(competenciesToAdd);
     onOpenChange(false);
+    setSelected(new Set()); // Reset selection after adding
   };
 
   return (
@@ -93,19 +91,27 @@ function AddCompetencyDialog({
               </TableRow>
             </TableHeader>
             <TableBody>
-              {allCompetencies.map(competency => (
-                <TableRow key={competency.id}>
-                  <TableCell>
-                    <Checkbox
-                      checked={selected.has(competency.id)}
-                      onCheckedChange={() => handleSelect(competency.id)}
-                    />
-                  </TableCell>
-                  <TableCell>{competency.code}</TableCell>
-                  <TableCell>{competency.competencyName}</TableCell>
-                  <TableCell>{competency.type}</TableCell>
+              {availableCompetencies.length > 0 ? (
+                availableCompetencies.map(competency => (
+                  <TableRow key={competency.id}>
+                    <TableCell>
+                      <Checkbox
+                        checked={selected.has(competency.id)}
+                        onCheckedChange={() => handleSelect(competency.id)}
+                      />
+                    </TableCell>
+                    <TableCell>{competency.code}</TableCell>
+                    <TableCell>{competency.competencyName}</TableCell>
+                    <TableCell>{competency.type}</TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                 <TableRow>
+                    <TableCell colSpan={4} className="text-center h-24">
+                        All competencies have been added.
+                    </TableCell>
                 </TableRow>
-              ))}
+              )}
             </TableBody>
           </Table>
         </div>
@@ -113,7 +119,7 @@ function AddCompetencyDialog({
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Cancel
           </Button>
-          <Button onClick={handleConfirmAdd}>Add Selected</Button>
+          <Button onClick={handleConfirmAdd} disabled={selected.size === 0}>Add Selected</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -126,9 +132,22 @@ export function CompetencyCategoryForm({ onSave, onCancel, category }: Competenc
   const [description, setDescription] = useState(category?.description || '');
   const [active, setActive] = useState(category?.active ?? true);
   const [competencies, setCompetencies] = useState<CompetencySetting[]>(category?.competencies || []);
+  const [allCompetencies, setAllCompetencies] = useState<CompetencySetting[]>([]);
   const [selectedCompetencies, setSelectedCompetencies] = useState<Set<string>>(new Set());
   const [isAddCompetencyDialogOpen, setIsAddCompetencyDialogOpen] = useState(false);
   const { toast } = useToast();
+  
+  useEffect(() => {
+    // Load competency list from localStorage to ensure it's up-to-date
+    try {
+      const storedData = localStorage.getItem('competencySettings');
+      const data = storedData ? JSON.parse(storedData) : initialCompetencySettingsData;
+      setAllCompetencies(data);
+    } catch (error) {
+      console.error("Failed to load competency settings from localStorage", error);
+      setAllCompetencies(initialCompetencySettingsData);
+    }
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -274,6 +293,7 @@ export function CompetencyCategoryForm({ onSave, onCancel, category }: Competenc
         open={isAddCompetencyDialogOpen}
         onOpenChange={setIsAddCompetencyDialogOpen}
         onAdd={handleAddCompetencies}
+        allCompetencies={allCompetencies}
         existingCompetencies={competencies}
     />
     </>
