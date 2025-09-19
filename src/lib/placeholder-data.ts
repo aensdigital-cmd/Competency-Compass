@@ -230,10 +230,10 @@ export const jobTitleData: JobTitle[] = [
 ];
 
 export const jobRoleData: JobRole[] = [
-    { id: 'jr1', code: 'ADMIN', roleName: 'Administrator', description: 'Manages system administration tasks.', competencies: [] },
-    { id: 'jr2', code: 'HRM', roleName: 'Human Resources Manager', description: 'Manages HR functions and staff.', competencies: [] },
-    { id: 'jr3', code: 'DEV', roleName: 'Developer', description: 'Develops and maintains software applications.', competencies: [] },
-    { id: 'jr4', code: 'QA', roleName: 'Quality Assurance', description: 'Ensures software quality through testing.', competencies: [] },
+    { id: 'jr1', code: 'ADMIN', roleName: 'Administrator', description: 'Manages system administration tasks.', competencies: [], jobTitles: [] },
+    { id: 'jr2', code: 'HRM', roleName: 'Human Resources Manager', description: 'Manages HR functions and staff.', competencies: [], jobTitles: [] },
+    { id: 'jr3', code: 'DEV', roleName: 'Developer', description: 'Develops and maintains software applications.', competencies: [], jobTitles: [] },
+    { id: 'jr4', code: 'QA', roleName: 'Quality Assurance', description: 'Ensures software quality through testing.', competencies: [], jobTitles: [] },
 ];
 
 export const jobFamilyData: JobFamily[] = [

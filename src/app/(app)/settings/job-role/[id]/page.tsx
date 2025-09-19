@@ -190,6 +190,38 @@ export default function JobRoleDetailPage() {
              <CardDescription>{jobRole.description}</CardDescription>
            </div>
           <Separator />
+           <div>
+            <h3 className="font-semibold text-lg mb-2">Job Title List</h3>
+            <div className="rounded-md border">
+              <Table>
+                <TableHeader>
+                  <TableRow className="bg-muted/50 hover:bg-muted/50">
+                    <TableHead>Code</TableHead>
+                    <TableHead>Title Name</TableHead>
+                    <TableHead>Description</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {jobRole.jobTitles && jobRole.jobTitles.length > 0 ? (
+                    jobRole.jobTitles.map((jt) => (
+                      <TableRow key={jt.id}>
+                        <TableCell>{jt.code}</TableCell>
+                        <TableCell>{jt.titleName}</TableCell>
+                        <TableCell className="max-w-xs truncate">{jt.description}</TableCell>
+                      </TableRow>
+                    ))
+                  ) : (
+                    <TableRow>
+                      <TableCell colSpan={3} className="text-center h-24">
+                        No job titles assigned to this job role.
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </div>
+          </div>
+          <Separator />
           <div>
             <h3 className="font-semibold text-lg mb-2">Competency List</h3>
             <div className="rounded-md border">
