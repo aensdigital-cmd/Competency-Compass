@@ -151,75 +151,50 @@ export default function CompetencyDetailPage() {
   return (
     <>
       <PageHeader
-        title="Competency"
+        title="Competency Detail"
         description="View and manage competency details."
       >
-        <Button variant="outline" onClick={() => router.back()}>
-          <ArrowLeft className="mr-2 h-4 w-4" /> Back
-        </Button>
-      </PageHeader>
-      <Card>
-        <CardHeader>
-          <div className="flex justify-between items-center">
-            <CardTitle>Competency List - Detail</CardTitle>
-            <div className="flex gap-2">
-              <Button variant="destructive" onClick={() => setIsDeleteDialogOpen(true)}>
+        <div className="flex gap-2">
+            <Button variant="outline" onClick={() => router.back()}>
+                <ArrowLeft className="mr-2 h-4 w-4" /> Back
+            </Button>
+            <Button variant="destructive" onClick={() => setIsDeleteDialogOpen(true)}>
                 <Trash2 className="mr-2 h-4 w-4" /> Delete
-              </Button>
-              <Button onClick={() => setIsEditDialogOpen(true)}>
+            </Button>
+            <Button onClick={() => setIsEditDialogOpen(true)}>
                 <Edit className="mr-2 h-4 w-4" /> Edit
-              </Button>
+            </Button>
+        </div>
+      </PageHeader>
+      
+      <Card>
+        <CardHeader className="bg-gray-800 text-white p-4 rounded-t-lg">
+          <CardTitle className="text-xl">
+            {competency.competencyName} ({competency.code})
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="p-6 space-y-6">
+          <div>
+            <h3 className="font-semibold text-lg mb-2">Definisi</h3>
+            <p className="text-muted-foreground">{competency.definition}</p>
+          </div>
+          <Separator />
+          <div>
+            <h3 className="font-semibold text-lg mb-2">Skala Kecakapan</h3>
+            <div className="space-y-4">
+              <div className="grid grid-cols-[80px_1fr] items-start font-semibold">
+                <span>Level</span>
+                <span>Indikator</span>
+              </div>
+              <Separator />
+              {competency.proficiencyScale.map((scale) => (
+                <div key={scale.level} className="grid grid-cols-[80px_1fr] items-start">
+                  <span className="font-medium">{scale.level}</span>
+                  <p className="text-muted-foreground">{scale.description}</p>
+                </div>
+              ))}
             </div>
           </div>
-        </CardHeader>
-        <CardContent className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
-                <div className="flex flex-col">
-                    <span className="text-sm font-medium text-muted-foreground">Code</span>
-                    <p>{competency.code}</p>
-                </div>
-                <div className="flex flex-col">
-                    <span className="text-sm font-medium text-muted-foreground">Include Performance Review</span>
-                    <p>Yes</p> {/* This seems static from the image */}
-                </div>
-                 <div className="flex flex-col">
-                    <span className="text-sm font-medium text-muted-foreground">Competency Name</span>
-                    <p>{competency.competencyName}</p>
-                </div>
-                 <div className="flex flex-col">
-                    <span className="text-sm font-medium text-muted-foreground">Status</span>
-                    <p>{competency.active ? 'Active' : 'Inactive'}</p>
-                </div>
-                 <div className="flex flex-col">
-                    <span className="text-sm font-medium text-muted-foreground">Type</span>
-                    <p>{competency.type}</p>
-                </div>
-                 <div className="flex flex-col col-span-1 md:col-span-2">
-                    <span className="text-sm font-medium text-muted-foreground">Description</span>
-                    <p>{competency.description}</p>
-                </div>
-            </div>
-            {competency.behaviours && competency.behaviours.length > 0 && (
-                <div>
-                    <Separator className="my-6" />
-                    <h3 className="text-lg font-semibold mb-4">Behaviour</h3>
-                    <div className="space-y-6">
-                        {competency.behaviours.map((behaviour) => (
-                            <div key={behaviour.id}>
-                                <h4 className="font-semibold text-base mb-2">{behaviour.name}</h4>
-                                <div className="space-y-2">
-                                    {behaviour.ratingScale.map((rating) => (
-                                        <div key={rating.level} className="grid grid-cols-[30px_1fr] items-start">
-                                            <span className="font-medium">{rating.level}</span>
-                                            <p className="text-muted-foreground">{rating.description || '-'}</p>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            )}
         </CardContent>
       </Card>
       

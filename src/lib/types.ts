@@ -67,7 +67,8 @@ export type CompetencySetting = {
   code: string;
   competencyName: string;
   type: 'Personal Characteristic / Behaviour' | 'Knowledge' | 'Skill';
-  description: string;
+  definition: string;
   active: boolean;
   behaviours: Behaviour[];
+  proficiencyScale: ProficiencyIndicator[];
 };

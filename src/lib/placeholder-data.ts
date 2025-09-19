@@ -96,29 +96,24 @@ export const employeeCompetencies: Record<string, EmployeeCompetency[]> = {
 export const competencySettingsData: CompetencySetting[] = [
     { 
       id: '1', 
-      code: 'ETC', 
-      competencyName: 'Ethics', 
-      type: 'Personal Characteristic / Behaviour', 
-      description: '-', 
+      code: 'ADM', 
+      competencyName: 'Administration Management', 
+      type: 'Skill', 
+      definition: 'Pengetahuan dan kemampuan melakukan pengelolaan administrasi dengan menggunakan peralatan dan teknik yang tepat dan relevan.', 
       active: true, 
-      behaviours: [
-        {
-          id: 'b-1',
-          name: 'Integrity',
-          ratingScale: [
-            { level: 1, description: 'Demonstrates basic understanding of ethical principles.' },
-            { level: 2, description: 'Consistently acts with honesty and transparency in daily tasks.' },
-            { level: 3, description: 'Identifies and addresses ethical issues within the team.' },
-            { level: 4, description: 'Promotes a culture of integrity and holds others accountable.' },
-            { level: 5, description: 'Acts as a role model for ethical behaviour across the organization.' },
-          ]
-        }
-      ] 
+      behaviours: [],
+      proficiencyScale: [
+        { level: 1, description: 'Mampu memahami proses administrasi sederhana.' },
+        { level: 2, description: 'Mampu menyelenggarakan tugas administrasi rutin (pembuatan surat, filing dokumen dan lain-lain).' },
+        { level: 3, description: 'Mampu menjalankan tugas-tugas khusus administrasi (pembuatan surat-surat resmi/formal, input data ke dalam sistem aplikasi dan lain-lain).' },
+        { level: 4, description: 'Mampu melakukan evaluasi dan membuat rekomendasi tindakan perbaikan terhadap pengelolaan administrasi yang ada.' },
+        { level: 5, description: 'Mampu menyusun strategi dan pengelolaan administrasi dalam lingkup skala perusahaan.' },
+      ]
     },
-    { id: '2', code: 'MIN', competencyName: 'Mining Industry Knowledge', type: 'Knowledge', description: '-', active: true, behaviours: [] },
-    { id: '3', code: 'CC3', competencyName: 'Collaboration', type: 'Skill', description: '-', active: true, behaviours: [] },
-    { id: '4', code: 'HSE', competencyName: 'Health and Safety Management', type: 'Skill', description: '-', active: true, behaviours: [] },
-    { id: '5', code: 'KOL', competencyName: 'Kolaboratif (Collaboration)', type: 'Skill', description: '-', active: true, behaviours: [] },
-    { id: '6', code: 'AGL', competencyName: 'Adaptif (Agility)', type: 'Skill', description: '-', active: true, behaviours: [] },
-    { id: '7', code: 'LYL', competencyName: 'Loyal (Organizational Commitment)', type: 'Skill', description: '-', active: false, behaviours: [] },
+    { id: '2', code: 'MIN', competencyName: 'Mining Industry Knowledge', type: 'Knowledge', definition: '-', active: true, behaviours: [], proficiencyScale: [] },
+    { id: '3', code: 'CC3', competencyName: 'Collaboration', type: 'Skill', definition: '-', active: true, behaviours: [], proficiencyScale: [] },
+    { id: '4', code: 'HSE', competencyName: 'Health and Safety Management', type: 'Skill', definition: '-', active: true, behaviours: [], proficiencyScale: [] },
+    { id: '5', code: 'KOL', competencyName: 'Kolaboratif (Collaboration)', type: 'Skill', definition: '-', active: true, behaviours: [], proficiencyScale: [] },
+    { id: '6', code: 'AGL', competencyName: 'Adaptif (Agility)', type: 'Skill', definition: '-', active: true, behaviours: [], proficiencyScale: [] },
+    { id: '7', code: 'LYL', competencyName: 'Loyal (Organizational Commitment)', type: 'Skill', definition: '-', active: false, behaviours: [], proficiencyScale: [] },
 ];

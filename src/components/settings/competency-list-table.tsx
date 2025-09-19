@@ -212,7 +212,7 @@ export function CompetencyListTable({ initialData }: { initialData: CompetencySe
                   <TableHead>Code</TableHead>
                   <TableHead>Competency Name</TableHead>
                   <TableHead>Type</TableHead>
-                  <TableHead>Description</TableHead>
+                  <TableHead>Definition</TableHead>
                   <TableHead>Active</TableHead>
                 </TableRow>
               </TableHeader>
@@ -232,7 +232,7 @@ export function CompetencyListTable({ initialData }: { initialData: CompetencySe
                     <TableCell>{item.code}</TableCell>
                     <TableCell className="font-medium">{item.competencyName}</TableCell>
                     <TableCell>{item.type}</TableCell>
-                    <TableCell>{item.description}</TableCell>
+                    <TableCell className="max-w-xs truncate">{item.definition}</TableCell>
                     <TableCell>
                       {item.active ? (
                         <CheckCircle2 className="h-5 w-5 text-green-500" />
@@ -249,7 +249,7 @@ export function CompetencyListTable({ initialData }: { initialData: CompetencySe
       </Card>
 
       <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-        <DialogContent>
+        <DialogContent className="sm:max-w-2xl">
             <DialogHeader>
                 <DialogTitle>Add New Competency</DialogTitle>
                 <DialogDescription>
