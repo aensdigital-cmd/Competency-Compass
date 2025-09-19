@@ -165,7 +165,7 @@ export function CompetencyCategoryListTable({ initialData }: { initialData: Comp
           <div className="rounded-md border">
             <Table>
               <TableHeader>
-                <TableRow>
+                <TableRow className="bg-muted/50 hover:bg-muted/50">
                   <TableHead className="w-[50px]">
                     <Checkbox
                       checked={
