@@ -241,6 +241,48 @@ export function CompetencyListTable({ initialData }: { initialData: CompetencySe
     XLSX.writeFile(workbook, "Competency_Template.xlsx");
   };
 
+  const handleDownloadData = () => {
+    if (data.length === 0) {
+        toast({
+            variant: 'destructive',
+            title: 'No Data',
+            description: 'There is no competency data to download.',
+        });
+        return;
+    }
+
+    const maxLevels = Math.max(...data.map(c => c.proficiencyScale.length), 0);
+    
+    const headers = ["Code", "Competency Name", "Type", "Definition", "Active"];
+    for (let i = 1; i <= maxLevels; i++) {
+        headers.push(`Level ${i}`, `Description ${i}`);
+    }
+    
+    const rows = data.map(item => {
+        const rowData: (string | boolean | number)[] = [
+            item.code,
+            item.competencyName,
+            item.type,
+            item.definition,
+            item.active
+        ];
+        
+        const scaleMap = new Map(item.proficiencyScale.map(p => [p.level, p.description]));
+        for (let i = 1; i <= maxLevels; i++) {
+            rowData.push(i);
+            rowData.push(scaleMap.get(i) || "");
+        }
+        
+        return rowData;
+    });
+
+    const worksheetData = [headers, ...rows];
+    const worksheet = XLSX.utils.aoa_to_sheet(worksheetData);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Competency Data");
+    XLSX.writeFile(workbook, "Competency_Data.xlsx");
+  };
+
 
   return (
     <>
@@ -276,6 +318,10 @@ export function CompetencyListTable({ initialData }: { initialData: CompetencySe
               </Select>
             </div>
             <div className="flex items-center gap-2">
+              <Button variant="outline" onClick={handleDownloadData}>
+                <Download className="mr-2 h-4 w-4" />
+                Download
+              </Button>
               <Button variant="outline" onClick={() => setIsImportDialogOpen(true)}>
                 <Upload className="mr-2 h-4 w-4" />
                 Import
