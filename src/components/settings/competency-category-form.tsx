@@ -163,7 +163,9 @@ export function CompetencyCategoryForm({ onSave, onCancel, category }: Competenc
   };
   
   const handleAddCompetencies = (newlySelected: CompetencySetting[]) => {
-    setCompetencies(prev => [...prev, ...newlySelected]);
+    setCompetencies(prev => [...prev, ...newlySelected.filter(
+        (newItem) => !prev.some((existingItem) => existingItem.id === newItem.id)
+    )]);
   };
 
   const handleDeleteCompetencies = () => {
