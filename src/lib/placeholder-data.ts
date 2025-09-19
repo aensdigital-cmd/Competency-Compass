@@ -1,4 +1,5 @@
-import type { Employee, Competency, EmployeeCompetency, SkillLevel, CompetencySetting } from '@/lib/types';
+
+import type { Employee, Competency, EmployeeCompetency, SkillLevel, CompetencySetting, CompetencyCategory } from '@/lib/types';
 
 export const employees: Employee[] = [
   { id: '1', name: 'Alice Johnson', email: 'alice.j@example.com', role: 'Senior Software Engineer', department: 'Engineering', avatarUrl: 'https://picsum.photos/seed/1/100/100', manager: 'Bob Williams', hireDate: '2021-03-15' },
@@ -88,7 +89,7 @@ export const employeeCompetencies: Record<string, EmployeeCompetency[]> = {
     { competency: competencies[3], currentLevel: 'Expert', targetLevel: 'Expert', assessments: [] },
   ],
   '6': [
-      { competency: competencies[0], currentLevel: 'Beginger', targetLevel: 'Intermediate', assessments: [] },
+      { competency: competencies[0], currentLevel: 'Beginner', targetLevel: 'Intermediate', assessments: [] },
   ]
 };
 
@@ -206,4 +207,12 @@ export const competencySettingsData: CompetencySetting[] = [
         { level: 5, description: 'Menginspirasi loyalitas dan komitmen pada orang lain.' },
       ]
     },
+];
+
+export const competencyCategoryData: CompetencyCategory[] = [
+  { id: '1', code: 'CC', categoryName: 'Core Competency (AKHLAK)', description: 'Competencies related to Core Competency', active: true },
+  { id: '2', code: 'MT', categoryName: 'Manage Task', description: 'Competencies related to Manage Task', active: true },
+  { id: '3', code: 'MR', categoryName: 'Manage Relationship', description: 'Competencies related to Manage Relationship', active: true },
+  { id: '4', code: 'MP', categoryName: 'Manage Problem', description: 'Competencies related to Manage Problem', active: true },
+  { id: '5', code: 'LS', categoryName: 'Leadership', description: 'Competencies related to Leadership', active: true },
 ];

@@ -1,3 +1,4 @@
+
 export type Employee = {
   id: string;
   name: string;
@@ -71,4 +72,12 @@ export type CompetencySetting = {
   active: boolean;
   behaviours: Behaviour[];
   proficiencyScale: ProficiencyIndicator[];
+};
+
+export type CompetencyCategory = {
+  id: string;
+  code: string;
+  categoryName: string;
+  description: string;
+  active: boolean;
 };

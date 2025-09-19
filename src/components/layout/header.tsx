@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -33,7 +34,7 @@ import {
 
 export default function Header() {
   const pathname = usePathname();
-  const showCompetencyMenus = pathname.startsWith('/competencies') || pathname.startsWith('/settings/competency') || pathname === '/ai-suggestions';
+  const showCompetencyMenus = pathname.startsWith('/competencies') || pathname.startsWith('/settings') || pathname === '/ai-suggestions';
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
@@ -86,7 +87,7 @@ export default function Header() {
                               <Link href="/settings/competency">Competency List</Link>
                               </DropdownMenuItem>
                               <DropdownMenuItem asChild>
-                              <Link href="/competencies">Competency Category</Link>
+                              <Link href="/settings/competency-category">Competency Category</Link>
                               </DropdownMenuItem>
                               <DropdownMenuItem asChild>
                               <Link href="/competencies">Competency Model</Link>
