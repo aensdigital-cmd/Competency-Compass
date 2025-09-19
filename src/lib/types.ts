@@ -1,4 +1,5 @@
 
+
 export type Employee = {
   id: string;
   name: string;
@@ -80,4 +81,5 @@ export type CompetencyCategory = {
   categoryName: string;
   description: string;
   active: boolean;
+  competencies?: CompetencySetting[];
 };

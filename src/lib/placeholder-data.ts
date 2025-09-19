@@ -1,4 +1,5 @@
 
+
 import type { Employee, Competency, EmployeeCompetency, SkillLevel, CompetencySetting, CompetencyCategory } from '@/lib/types';
 
 export const employees: Employee[] = [
@@ -210,9 +211,9 @@ export const competencySettingsData: CompetencySetting[] = [
 ];
 
 export const competencyCategoryData: CompetencyCategory[] = [
-  { id: '1', code: 'CC', categoryName: 'Core Competency (AKHLAK)', description: 'Competencies related to Core Competency', active: true },
-  { id: '2', code: 'MT', categoryName: 'Manage Task', description: 'Competencies related to Manage Task', active: true },
-  { id: '3', code: 'MR', categoryName: 'Manage Relationship', description: 'Competencies related to Manage Relationship', active: true },
-  { id: '4', code: 'MP', categoryName: 'Manage Problem', description: 'Competencies related to Manage Problem', active: true },
-  { id: '5', code: 'LS', categoryName: 'Leadership', description: 'Competencies related to Leadership', active: true },
+  { id: '1', code: 'CC', categoryName: 'Core Competency (AKHLAK)', description: 'Competencies related to Core Competency', active: true, competencies: [] },
+  { id: '2', code: 'MT', categoryName: 'Manage Task', description: 'Competencies related to Manage Task', active: true, competencies: [] },
+  { id: '3', code: 'MR', categoryName: 'Manage Relationship', description: 'Competencies related to Manage Relationship', active: true, competencies: [] },
+  { id: '4', code: 'MP', categoryName: 'Manage Problem', description: 'Competencies related to Manage Problem', active: true, competencies: [] },
+  { id: '5', code: 'LS', categoryName: 'Leadership', description: 'Competencies related to Leadership', active: true, competencies: [] },
 ];

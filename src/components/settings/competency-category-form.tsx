@@ -1,14 +1,33 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
-import type { CompetencyCategory } from '@/lib/types';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+  DialogDescription,
+} from '@/components/ui/dialog';
+import { Checkbox } from '@/components/ui/checkbox';
+import type { CompetencyCategory, CompetencySetting } from '@/lib/types';
+import { competencySettingsData } from '@/lib/placeholder-data';
 import { useToast } from '@/hooks/use-toast';
+import { Plus, Trash2 } from 'lucide-react';
 
 interface CompetencyCategoryFormProps {
   onSave: (category: Omit<CompetencyCategory, 'id'>) => void;
@@ -16,11 +35,99 @@ interface CompetencyCategoryFormProps {
   category?: CompetencyCategory;
 }
 
+function AddCompetencyDialog({
+  open,
+  onOpenChange,
+  onAdd,
+  existingCompetencies,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onAdd: (selected: CompetencySetting[]) => void;
+  existingCompetencies: CompetencySetting[];
+}) {
+  const [allCompetencies, setAllCompetencies] = useState<CompetencySetting[]>([]);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    // In a real app, you'd fetch this. For now, we use placeholder data.
+    // We also filter out competencies that are already in the list.
+    const existingIds = new Set(existingCompetencies.map(c => c.id));
+    const availableCompetencies = competencySettingsData.filter(c => !existingIds.has(c.id));
+    setAllCompetencies(availableCompetencies);
+  }, [existingCompetencies]);
+
+  const handleSelect = (id: string) => {
+    const newSelected = new Set(selected);
+    if (newSelected.has(id)) {
+      newSelected.delete(id);
+    } else {
+      newSelected.add(id);
+    }
+    setSelected(newSelected);
+  };
+
+  const handleConfirmAdd = () => {
+    const competenciesToAdd = allCompetencies.filter(c => selected.has(c.id));
+    onAdd(competenciesToAdd);
+    onOpenChange(false);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-3xl">
+        <DialogHeader>
+          <DialogTitle>Add Competencies</DialogTitle>
+          <DialogDescription>
+            Select the competencies you want to add to this category.
+          </DialogDescription>
+        </DialogHeader>
+        <div className="max-h-[60vh] overflow-y-auto">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="w-[50px]"></TableHead>
+                <TableHead>Code</TableHead>
+                <TableHead>Competency Name</TableHead>
+                <TableHead>Type</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {allCompetencies.map(competency => (
+                <TableRow key={competency.id}>
+                  <TableCell>
+                    <Checkbox
+                      checked={selected.has(competency.id)}
+                      onCheckedChange={() => handleSelect(competency.id)}
+                    />
+                  </TableCell>
+                  <TableCell>{competency.code}</TableCell>
+                  <TableCell>{competency.competencyName}</TableCell>
+                  <TableCell>{competency.type}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+        <DialogFooter>
+          <Button variant="outline" onClick={() => onOpenChange(false)}>
+            Cancel
+          </Button>
+          <Button onClick={handleConfirmAdd}>Add Selected</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 export function CompetencyCategoryForm({ onSave, onCancel, category }: CompetencyCategoryFormProps) {
   const [code, setCode] = useState(category?.code || '');
   const [categoryName, setCategoryName] = useState(category?.categoryName || '');
   const [description, setDescription] = useState(category?.description || '');
   const [active, setActive] = useState(category?.active ?? true);
+  const [competencies, setCompetencies] = useState<CompetencySetting[]>(category?.competencies || []);
+  const [selectedCompetencies, setSelectedCompetencies] = useState<Set<string>>(new Set());
+  const [isAddCompetencyDialogOpen, setIsAddCompetencyDialogOpen] = useState(false);
   const { toast } = useToast();
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -33,10 +140,30 @@ export function CompetencyCategoryForm({ onSave, onCancel, category }: Competenc
       });
       return;
     }
-    onSave({ code, categoryName, description, active });
+    onSave({ code, categoryName, description, active, competencies });
+  };
+  
+  const handleAddCompetencies = (newlySelected: CompetencySetting[]) => {
+    setCompetencies(prev => [...prev, ...newlySelected]);
   };
 
+  const handleDeleteCompetencies = () => {
+    setCompetencies(competencies.filter(c => !selectedCompetencies.has(c.id)));
+    setSelectedCompetencies(new Set());
+  };
+
+  const handleSelectCompetency = (id: string) => {
+    const newSelected = new Set(selectedCompetencies);
+    if (newSelected.has(id)) {
+        newSelected.delete(id);
+    } else {
+        newSelected.add(id);
+    }
+    setSelectedCompetencies(newSelected);
+  }
+
   return (
+    <>
     <form onSubmit={handleSubmit} className="space-y-8 py-4">
       <div className="grid grid-cols-1 md:grid-cols-[150px_1fr] items-center gap-4">
         <Label htmlFor="code" className="text-right">
@@ -84,9 +211,71 @@ export function CompetencyCategoryForm({ onSave, onCancel, category }: Competenc
           required
         />
       </div>
+
+      <div className="space-y-4">
+        <h3 className="text-lg font-medium">Competency List</h3>
+        <div className="flex items-center gap-2">
+            <Button 
+                type="button" 
+                variant="destructive"
+                onClick={handleDeleteCompetencies}
+                disabled={selectedCompetencies.size === 0}
+            >
+                <Trash2 className="mr-2 h-4 w-4" /> Delete
+            </Button>
+            <Button type="button" onClick={() => setIsAddCompetencyDialogOpen(true)}>
+                <Plus className="mr-2 h-4 w-4" /> Add
+            </Button>
+        </div>
+        <div className="rounded-md border">
+            <Table>
+                <TableHeader>
+                    <TableRow>
+                        <TableHead className="w-[50px]"></TableHead>
+                        <TableHead>Code</TableHead>
+                        <TableHead>Category Name</TableHead>
+                        <TableHead>Type</TableHead>
+                        <TableHead>Description</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    {competencies.length > 0 ? (
+                        competencies.map(c => (
+                            <TableRow key={c.id}>
+                                <TableCell>
+                                    <Checkbox 
+                                        checked={selectedCompetencies.has(c.id)}
+                                        onCheckedChange={() => handleSelectCompetency(c.id)}
+                                    />
+                                </TableCell>
+                                <TableCell>{c.code}</TableCell>
+                                <TableCell>{c.competencyName}</TableCell>
+                                <TableCell>{c.type}</TableCell>
+                                <TableCell className="max-w-xs truncate">{c.definition}</TableCell>
+                            </TableRow>
+                        ))
+                    ) : (
+                        <TableRow>
+                            <TableCell colSpan={5} className="text-center h-24">
+                                No records found.
+                            </TableCell>
+                        </TableRow>
+                    )}
+                </TableBody>
+            </Table>
+        </div>
+      </div>
+
       <div className="flex justify-end pt-4">
         <Button type="submit">Save</Button>
       </div>
     </form>
+    <AddCompetencyDialog
+        open={isAddCompetencyDialogOpen}
+        onOpenChange={setIsAddCompetencyDialogOpen}
+        onAdd={handleAddCompetencies}
+        existingCompetencies={competencies}
+    />
+    </>
   );
 }
