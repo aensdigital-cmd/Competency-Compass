@@ -187,7 +187,7 @@ export default function CompetencyDetailPage() {
                 <span>Indikator</span>
               </div>
               <Separator />
-              {competency.proficiencyScale.map((scale) => (
+              {competency.proficiencyScale && competency.proficiencyScale.map((scale) => (
                 <div key={scale.level} className="grid grid-cols-[80px_1fr] items-start">
                   <span className="font-medium">{scale.level}</span>
                   <p className="text-muted-foreground">{scale.description}</p>
