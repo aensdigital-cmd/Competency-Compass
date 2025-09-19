@@ -89,4 +89,5 @@ export type JobTitle = {
     code: string;
     titleName: string;
     description?: string;
+    competencies: CompetencySetting[];
 };

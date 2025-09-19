@@ -209,7 +209,7 @@ export function JobTitleListTable({ initialData }: { initialData: JobTitle[] }) 
       </Card>
       
       <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="sm:max-w-4xl">
             <DialogHeader>
                 <DialogTitle>Add Job Title</DialogTitle>
             </DialogHeader>

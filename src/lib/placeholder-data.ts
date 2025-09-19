@@ -219,12 +219,12 @@ export const competencyCategoryData: CompetencyCategory[] = [
 ];
 
 export const jobTitleData: JobTitle[] = [
-    { id: 'jt1', code: '00-00', titleName: 'Head of Human Capital' },
-    { id: 'jt2', code: 'SHCobn', titleName: 'Section Head of Comben' },
-    { id: 'jt3', code: 'SPCTA', titleName: 'Specialist TA' },
-    { id: 'jt4', code: 'DEPTHED', titleName: 'Head of HC' },
-    { id: 'jt5', code: 'DTYOPD', titleName: 'Deputy OPD' },
-    { id: 'jt6', code: 'SHTM', titleName: 'Section Head of TM' },
-    { id: 'jt7', code: 'TM', titleName: 'TM Specialist' },
-    { id: 'jt8', code: 'ITBA', titleName: 'Business Analyst' },
+    { id: 'jt1', code: '00-00', titleName: 'Head of Human Capital', competencies: [] },
+    { id: 'jt2', code: 'SHCobn', titleName: 'Section Head of Comben', competencies: [] },
+    { id: 'jt3', code: 'SPCTA', titleName: 'Specialist TA', competencies: [] },
+    { id: 'jt4', code: 'DEPTHED', titleName: 'Head of HC', competencies: [] },
+    { id: 'jt5', code: 'DTYOPD', titleName: 'Deputy OPD', competencies: [] },
+    { id: 'jt6', code: 'SHTM', titleName: 'Section Head of TM', competencies: [] },
+    { id: 'jt7', code: 'TM', titleName: 'TM Specialist', competencies: [] },
+    { id: 'jt8', code: 'ITBA', titleName: 'Business Analyst', competencies: [] },
 ];
