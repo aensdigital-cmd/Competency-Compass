@@ -28,8 +28,9 @@ import {
   Plus,
   CheckCircle2,
   XCircle,
+  Upload,
 } from 'lucide-react';
-import type { CompetencySetting } from '@/lib/types';
+import type { CompetencySetting, ProficiencyIndicator } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import {
   Dialog,
@@ -37,6 +38,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
+  DialogFooter,
 } from '@/components/ui/dialog';
 import { CompetencyForm } from './competency-form';
 import {
@@ -49,6 +51,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import * as XLSX from 'xlsx';
+import { Label } from '../ui/label';
 
 export function CompetencyListTable({ initialData }: { initialData: CompetencySetting[] }) {
   const [data, setData] = useState<CompetencySetting[]>([]);
@@ -57,6 +61,7 @@ export function CompetencyListTable({ initialData }: { initialData: CompetencySe
   const [selectedRows, setSelectedRows] = useState<Set<string>>(new Set());
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [isImportDialogOpen, setIsImportDialogOpen] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
 
@@ -67,6 +72,8 @@ export function CompetencyListTable({ initialData }: { initialData: CompetencySe
         setData(JSON.parse(storedData));
       } else {
         setData(initialData);
+        // Also set initial data to localStorage
+        localStorage.setItem('competencySettings', JSON.stringify(initialData));
       }
     } catch (error) {
       console.error("Failed to parse competency settings from localStorage", error);
@@ -145,7 +152,68 @@ export function CompetencyListTable({ initialData }: { initialData: CompetencySe
 
   const handleRowClick = (id: string) => {
     router.push(`/settings/competency/${id}`);
-  }
+  };
+
+  const handleImportFile = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const fileContent = e.target?.result;
+        const workbook = XLSX.read(fileContent, { type: 'binary' });
+        const sheetName = workbook.SheetNames[0];
+        const worksheet = workbook.Sheets[sheetName];
+        const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 }) as any[][];
+
+        if (jsonData.length < 2) {
+          throw new Error("Excel file is empty or has only headers.");
+        }
+        
+        // Skip header row
+        const rows = jsonData.slice(1);
+        const newCompetencies: CompetencySetting[] = rows.map((row, index) => {
+          if (!row[0] || !row[1] || !row[2]) {
+             throw new Error(`Row ${index + 2} is missing required data (Code, Name, or Type).`);
+          }
+          const proficiencyScale: ProficiencyIndicator[] = [];
+          for (let i = 5; i < row.length; i += 2) {
+            if (row[i] && row[i+1]) {
+               proficiencyScale.push({ level: parseInt(row[i]), description: row[i+1] });
+            }
+          }
+
+          return {
+            id: `comp-${Date.now()}-${index}`,
+            code: row[0],
+            competencyName: row[1],
+            type: row[2] as any,
+            definition: row[3] || '',
+            active: String(row[4]).toLowerCase() === 'true',
+            behaviours: [], // Behaviours are not imported from this simple template
+            proficiencyScale,
+          };
+        });
+
+        updateAndStoreData([...data, ...newCompetencies]);
+        setIsImportDialogOpen(false);
+        toast({
+          title: 'Success',
+          description: `${newCompetencies.length} competencies imported successfully.`
+        });
+      } catch (error: any) {
+        console.error("Failed to import file", error);
+        toast({
+          variant: 'destructive',
+          title: 'Import Error',
+          description: error.message || 'An unexpected error occurred during import.'
+        });
+      }
+    };
+    reader.readAsBinaryString(file);
+  };
+
 
   return (
     <>
@@ -181,6 +249,10 @@ export function CompetencyListTable({ initialData }: { initialData: CompetencySe
               </Select>
             </div>
             <div className="flex items-center gap-2">
+              <Button variant="outline" onClick={() => setIsImportDialogOpen(true)}>
+                <Upload className="mr-2 h-4 w-4" />
+                Import
+              </Button>
               <Button 
                 variant="destructive" 
                 onClick={() => setIsDeleteDialogOpen(true)}
@@ -263,6 +335,25 @@ export function CompetencyListTable({ initialData }: { initialData: CompetencySe
         </DialogContent>
       </Dialog>
       
+      <Dialog open={isImportDialogOpen} onOpenChange={setIsImportDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Import Competencies from Excel</DialogTitle>
+            <DialogDescription>
+              Select an .xlsx file to import. Make sure the columns match the required format: 
+              Code, Competency Name, Type, Definition, Active, Level 1, Description 1, Level 2, Description 2, etc.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid w-full max-w-sm items-center gap-1.5 py-4">
+            <Label htmlFor="excel-file">Excel File</Label>
+            <Input id="excel-file" type="file" accept=".xlsx" onChange={handleImportFile} />
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setIsImportDialogOpen(false)}>Close</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
       <AlertDialog
         open={isDeleteDialogOpen}
         onOpenChange={setIsDeleteDialogOpen}
