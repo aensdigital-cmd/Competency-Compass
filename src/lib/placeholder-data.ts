@@ -1,6 +1,6 @@
 
 
-import type { Employee, Competency, EmployeeCompetency, SkillLevel, CompetencySetting, CompetencyCategory, JobTitle } from '@/lib/types';
+import type { Employee, Competency, EmployeeCompetency, SkillLevel, CompetencySetting, CompetencyCategory, JobTitle, JobRole } from '@/lib/types';
 
 export const employees: Employee[] = [
   { id: '1', name: 'Alice Johnson', email: 'alice.j@example.com', role: 'Senior Software Engineer', department: 'Engineering', avatarUrl: 'https://picsum.photos/seed/1/100/100', manager: 'Bob Williams', hireDate: '2021-03-15' },
@@ -227,4 +227,11 @@ export const jobTitleData: JobTitle[] = [
     { id: 'jt6', code: 'SHTM', titleName: 'Section Head of TM', competencies: [] },
     { id: 'jt7', code: 'TM', titleName: 'TM Specialist', competencies: [] },
     { id: 'jt8', code: 'ITBA', titleName: 'Business Analyst', competencies: [] },
+];
+
+export const jobRoleData: JobRole[] = [
+    { id: 'jr1', code: 'ADMIN', roleName: 'Administrator', description: 'Manages system administration tasks.', competencies: [] },
+    { id: 'jr2', code: 'HRM', roleName: 'Human Resources Manager', description: 'Manages HR functions and staff.', competencies: [] },
+    { id: 'jr3', code: 'DEV', roleName: 'Developer', description: 'Develops and maintains software applications.', competencies: [] },
+    { id: 'jr4', code: 'QA', roleName: 'Quality Assurance', description: 'Ensures software quality through testing.', competencies: [] },
 ];

@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import Link from 'next/link';
@@ -105,7 +106,7 @@ export default function Header() {
                               <Link href="/settings/job-title">Job Title</Link>
                               </DropdownMenuItem>
                               <DropdownMenuItem asChild>
-                              <Link href="/competencies">Job Role</Link>
+                              <Link href="/settings/job-role">Job Role</Link>
                               </DropdownMenuItem>
                               <DropdownMenuItem asChild>
                               <Link href="/competencies">Job Family</Link>
