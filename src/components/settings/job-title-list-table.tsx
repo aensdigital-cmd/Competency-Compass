@@ -174,7 +174,6 @@ export function JobTitleListTable({ initialData }: { initialData: JobTitle[] }) 
                       suppressHydrationWarning
                     />
                   </TableHead>
-                  <TableHead className="w-[80px]">No</TableHead>
                   <TableHead>Code</TableHead>
                   <TableHead>Title Name</TableHead>
                   <TableHead>Description</TableHead>
@@ -191,7 +190,6 @@ export function JobTitleListTable({ initialData }: { initialData: JobTitle[] }) 
                           suppressHydrationWarning
                         />
                       </TableCell>
-                      <TableCell>{index + 1}</TableCell>
                       <TableCell>{item.code}</TableCell>
                       <TableCell className="font-medium">{item.titleName}</TableCell>
                       <TableCell>{item.description || '-'}</TableCell>
@@ -199,7 +197,7 @@ export function JobTitleListTable({ initialData }: { initialData: JobTitle[] }) 
                   ))
                 ) : (
                     <TableRow>
-                        <TableCell colSpan={5} className="text-center h-24">
+                        <TableCell colSpan={4} className="text-center h-24">
                             No results found.
                         </TableCell>
                     </TableRow>
