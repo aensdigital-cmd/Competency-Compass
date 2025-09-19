@@ -163,9 +163,15 @@ export function CompetencyCategoryForm({ onSave, onCancel, category }: Competenc
   };
   
   const handleAddCompetencies = (newlySelected: CompetencySetting[]) => {
-    setCompetencies(prev => [...prev, ...newlySelected.filter(
-        (newItem) => !prev.some((existingItem) => existingItem.id === newItem.id)
-    )]);
+    setCompetencies(prev => {
+        const newCompetencies = [...prev];
+        newlySelected.forEach(newItem => {
+            if (!newCompetencies.some(existing => existing.id === newItem.id)) {
+                newCompetencies.push(newItem);
+            }
+        });
+        return newCompetencies;
+    });
   };
 
   const handleDeleteCompetencies = () => {
@@ -235,7 +241,7 @@ export function CompetencyCategoryForm({ onSave, onCancel, category }: Competenc
 
       <div className="space-y-4">
         <div className="flex justify-between items-center">
-            <div className="flex items-center gap-2">
+             <div className="flex items-center gap-2">
                 <h3 className="text-lg font-medium">Competency List</h3>
                 <span className="text-sm font-medium text-muted-foreground">({competencies.length})</span>
             </div>
