@@ -22,6 +22,7 @@ export default function CompetencySettingsPage() {
       }
     } catch (error) {
       console.error("Failed to process competency settings from localStorage", error);
+      // Fallback to placeholder data in case of error
       setInitialData(competencySettingsData);
     }
   }, []);
