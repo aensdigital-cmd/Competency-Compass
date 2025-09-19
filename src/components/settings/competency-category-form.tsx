@@ -235,7 +235,10 @@ export function CompetencyCategoryForm({ onSave, onCancel, category }: Competenc
 
       <div className="space-y-4">
         <div className="flex justify-between items-center">
-            <h3 className="text-lg font-medium">Competency List ({competencies.length})</h3>
+            <div className="flex items-center gap-2">
+                <h3 className="text-lg font-medium">Competency List</h3>
+                <span className="text-sm font-medium text-muted-foreground">({competencies.length})</span>
+            </div>
             <div className="flex items-center gap-2">
                 <Button 
                     type="button" 
