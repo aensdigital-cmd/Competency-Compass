@@ -184,19 +184,21 @@ export default function CompetencyCategoryDetailPage() {
           <CardTitle className="text-xl">
             {category.categoryName} ({category.code})
           </CardTitle>
-          <CardDescription className="text-gray-300">{category.description}</CardDescription>
         </CardHeader>
         <CardContent className="p-6 space-y-6">
-          <div className="flex items-center gap-2">
-            <span className="font-semibold">Status:</span>
-            {category.active ? (
-                <span className="flex items-center gap-1 text-green-600">
-                    <CheckCircle2 className="h-4 w-4" /> Active
-                </span>
-            ) : (
-                <span className="text-muted-foreground">Inactive</span>
-            )}
-          </div>
+           <div className="space-y-4">
+             <CardDescription>{category.description}</CardDescription>
+             <div className="flex items-center gap-2">
+                <span className="font-semibold">Status:</span>
+                {category.active ? (
+                    <span className="flex items-center gap-1 text-green-600">
+                        <CheckCircle2 className="h-4 w-4" /> Active
+                    </span>
+                ) : (
+                    <span className="text-muted-foreground">Inactive</span>
+                )}
+              </div>
+           </div>
           <Separator />
           <div>
             <h3 className="font-semibold text-lg mb-2">Competency List</h3>
